@@ -1,0 +1,96 @@
+{
+  "grid": {
+    "x0": 177000.0,
+    "y1": 455000.0,
+    "cols_1m": 1000,
+    "rows_1m": 1000
+  },
+  "AHN3": {
+    "file": "AHN3_C_177000_454000.COPC.LAZ",
+    "return_fields": {
+      "points": 25597531,
+      "first_returns": 12482024,
+      "last_returns": 12448619,
+      "first_to_last_ratio": 1.0027,
+      "invalid_return_fields": 0,
+      "max_return_number": 5,
+      "max_number_of_returns": 5
+    },
+    "grids": {
+      "1m": {
+        "pulse_dispersion": {
+          "global": 3.7506353828052252,
+          "local_10m": 3.077242487745464,
+          "mean_pulses_per_cell": 12.482024,
+          "cells": 1000000
+        },
+        "g_within_window": {
+          "median_within_window_sd": 0.20420741473452814,
+          "chi2_per_dof_vs_binomial": 3.8282767692319,
+          "windows": 9900,
+          "cells": 929279
+        },
+        "cells_with_ground_pct_of_cells_with_pulses": 90.23
+      },
+      "2m": {
+        "pulse_dispersion": {
+          "global": 9.983172236625727,
+          "local_10m": 7.4651155800800675,
+          "mean_pulses_per_cell": 49.928096,
+          "cells": 250000
+        },
+        "g_within_window": {
+          "median_within_window_sd": 0.16488554387861112,
+          "chi2_per_dof_vs_binomial": 10.402587773045658,
+          "windows": 9900,
+          "cells": 246390
+        },
+        "cells_with_ground_pct_of_cells_with_pulses": 96.63
+      }
+    }
+  },
+  "AHN6": {
+    "file": "AHN6_2025_C_177000_454000.COPC.LAZ",
+    "return_fields": {
+      "points": 44444333,
+      "first_returns": 21291207,
+      "last_returns": 21373541,
+      "first_to_last_ratio": 0.9961,
+      "invalid_return_fields": 1,
+      "max_return_number": 8,
+      "max_number_of_returns": 7
+    },
+    "grids": {
+      "1m": {
+        "pulse_dispersion": {
+          "global": 7.209906299964629,
+          "local_10m": 5.270045821965353,
+          "mean_pulses_per_cell": 21.291207,
+          "cells": 1000000
+        },
+        "g_within_window": {
+          "median_within_window_sd": 0.1785591914720885,
+          "chi2_per_dof_vs_binomial": 5.97002328801715,
+          "windows": 9961,
+          "cells": 960256
+        },
+        "cells_with_ground_pct_of_cells_with_pulses": 92.31
+      },
+      "2m": {
+        "pulse_dispersion": {
+          "global": 20.044610666394068,
+          "local_10m": 12.577465543248282,
+          "mean_pulses_per_cell": 85.164828,
+          "cells": 250000
+        },
+        "g_within_window": {
+          "median_within_window_sd": 0.13753566779926604,
+          "chi2_per_dof_vs_binomial": 16.18402480922561,
+          "windows": 9961,
+          "cells": 248345
+        },
+        "cells_with_ground_pct_of_cells_with_pulses": 97.59
+      }
+    }
+  }
+}

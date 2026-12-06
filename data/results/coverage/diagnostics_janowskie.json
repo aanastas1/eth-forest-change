@@ -1,0 +1,96 @@
+{
+  "grid": {
+    "x0": 741800.0,
+    "y1": 314400.0,
+    "cols_1m": 1200,
+    "rows_1m": 1300
+  },
+  "2013": {
+    "file": "5406_514269_M-34-57-B-b-1-4-2.laz",
+    "return_fields": {
+      "points": 18631241,
+      "first_returns": 11664416,
+      "last_returns": 11581156,
+      "first_to_last_ratio": 1.0072,
+      "invalid_return_fields": 32,
+      "max_return_number": 7,
+      "max_number_of_returns": 7
+    },
+    "grids": {
+      "1m": {
+        "pulse_dispersion": {
+          "global": 3.5077006170286027,
+          "local_10m": 2.3134288354626857,
+          "mean_pulses_per_cell": 8.94099034186724,
+          "cells": 1304600
+        },
+        "g_within_window": {
+          "median_within_window_sd": 0.16990793204741095,
+          "chi2_per_dof_vs_binomial": 2.691716803183382,
+          "windows": 13002,
+          "cells": 1148144
+        },
+        "cells_with_ground_pct_of_cells_with_pulses": 66.02
+      },
+      "2m": {
+        "pulse_dispersion": {
+          "global": 10.053840741097817,
+          "local_10m": 5.400225480641294,
+          "mean_pulses_per_cell": 35.76396136746896,
+          "cells": 326150
+        },
+        "g_within_window": {
+          "median_within_window_sd": 0.1263578862447764,
+          "chi2_per_dof_vs_binomial": 6.012843723013451,
+          "windows": 13003,
+          "cells": 318984
+        },
+        "cells_with_ground_pct_of_cells_with_pulses": 87.55
+      }
+    }
+  },
+  "2025": {
+    "file": "83501_1762551_M-34-57-B-b-1-4-2.laz",
+    "return_fields": {
+      "points": 56286719,
+      "first_returns": 28082036,
+      "last_returns": 28754439,
+      "first_to_last_ratio": 0.9766,
+      "invalid_return_fields": 0,
+      "max_return_number": 7,
+      "max_number_of_returns": 7
+    },
+    "grids": {
+      "1m": {
+        "pulse_dispersion": {
+          "global": 6.872635102630574,
+          "local_10m": 4.502276060903933,
+          "mean_pulses_per_cell": 21.52539935612448,
+          "cells": 1304600
+        },
+        "g_within_window": {
+          "median_within_window_sd": 0.07029851938154993,
+          "chi2_per_dof_vs_binomial": 4.656966919035514,
+          "windows": 12141,
+          "cells": 1168152
+        },
+        "cells_with_ground_pct_of_cells_with_pulses": 58.12
+      },
+      "2m": {
+        "pulse_dispersion": {
+          "global": 19.620318749956088,
+          "local_10m": 10.373741188138922,
+          "mean_pulses_per_cell": 86.10159742449792,
+          "cells": 326150
+        },
+        "g_within_window": {
+          "median_within_window_sd": 0.04702770256831008,
+          "chi2_per_dof_vs_binomial": 10.52095448780621,
+          "windows": 12141,
+          "cells": 299644
+        },
+        "cells_with_ground_pct_of_cells_with_pulses": 81.01
+      }
+    }
+  }
+}
