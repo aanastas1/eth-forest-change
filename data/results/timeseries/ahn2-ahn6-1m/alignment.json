@@ -1,0 +1,27 @@
+{
+  "site": "veluwe",
+  "early": "AHN2_C_177000_454000.COPC.LAZ",
+  "late": "AHN6_2025_C_177000_454000.COPC.LAZ",
+  "cell_m": 1.0,
+  "grid": {
+    "x0": 177000.0,
+    "y1": 455000.0,
+    "cols": 1000,
+    "rows": 1000
+  },
+  "cells_with_ground_early_pct": 89.8,
+  "cells_with_ground_late_pct": 92.1,
+  "cells_with_ground_both_pct": 83.8,
+  "stable_rule": "slope<5.0 deg on late DTM and >= 2 ground points per cell in both",
+  "stable_cells": 607718,
+  "stable_median_diff_m": -0.045743589743587165,
+  "stable_nmad_m": 0.061703721153839465,
+  "stable_p05_m": -0.1815280228758187,
+  "stable_p95_m": 0.051507851918189476,
+  "plane": {
+    "offset_m": -0.048124681708132125,
+    "tilt_x_mm_per_km": -82.91369774015956,
+    "tilt_y_mm_per_km": 1.4641405116614223,
+    "inliers": 590886
+  }
+}
