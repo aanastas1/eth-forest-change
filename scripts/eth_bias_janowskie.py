@@ -240,7 +240,7 @@ def write_report(summary: dict[str, object], path: Path) -> None:
     lines = [
         "# Janowskie residual bias analysis",
         "",
-        f"After subtracting the official 0.1622 m datum difference, Janowskie stable-cell residual median is {jan_median:.4f} m (NMAD {janowskie['stable']['nmad_m']:.4f} m; block-bootstrap 95% CI {janowskie['stable']['median_ci95_m'][0]:.4f} to {janowskie['stable']['median_ci95_m'][1]:.4f} m).",
+        f"After subtracting the official {summary['datum_source_difference_m']} m datum difference, Janowskie stable-cell residual median is {jan_median:.4f} m (NMAD {janowskie['stable']['nmad_m']:.4f} m; block-bootstrap 95% CI {janowskie['stable']['median_ci95_m'][0]:.4f} to {janowskie['stable']['median_ci95_m'][1]:.4f} m).",
         f"The near-ground vegetation share correlation is Spearman rho={rho:.3f}. The fitted spatial plane has X/Y tilt {plane['tilt_x_mm_per_km']:.2f}/{plane['tilt_y_mm_per_km']:.2f} mm/km.",
         f"Veluwe control residual median is {control_median:.4f} m (NMAD {control['stable']['nmad_m']:.4f} m).",
         "",
@@ -262,6 +262,7 @@ def main() -> None:
     parser.add_argument("--veluwe-early", type=Path, required=True)
     parser.add_argument("--veluwe-late", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("data/results/bias"))
+    parser.add_argument("--datum-difference", type=float, default=DATUM_DIFFERENCE_M)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     inputs = {
@@ -272,9 +273,9 @@ def main() -> None:
     }
     summary = {
         "class_inventory": class_inventory(inputs),
-        "datum_source_difference_m": DATUM_DIFFERENCE_M,
+        "datum_source_difference_m": args.datum_difference,
         "bootstrap": {"block_size_m": BLOCK_SIZE_M, "repetitions": BOOTSTRAP_REPS, "seed": 0},
-        "janowskie": analyze_site("janowskie", args.early, args.late, 2.0, DATUM_DIFFERENCE_M),
+        "janowskie": analyze_site("janowskie", args.early, args.late, 2.0, args.datum_difference),
         "veluwe": analyze_site("veluwe", args.veluwe_early, args.veluwe_late, 2.0, 0.0),
     }
     (args.out / "bias_summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False))

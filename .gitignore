@@ -4,3 +4,4 @@ data/raw/
 __pycache__/
 data/results/multiverse/cache/
 data/results/coverage/epochs/
+data/results/multiverse_full/cache/
