@@ -6,10 +6,12 @@ from pathlib import Path
 
 import laspy
 import numpy as np
+from unittest.mock import patch
 
 from scripts.eth_change_dtm import Grid
 from scripts.eth_coverage_model import (
     MAE_LIMIT_PP,
+    GroundShare,
     EpochCounts,
     Evaluation,
     aggregate,
@@ -53,6 +55,24 @@ class AggregationTests(unittest.TestCase):
 
 
 class PoissonModelTests(unittest.TestCase):
+    def test_ground_share_changes_model_only(self) -> None:
+        pulses = np.ones((100, 100), dtype=np.int64)
+        target_first = np.zeros_like(pulses)
+        target_any = np.zeros_like(pulses)
+        source_first = np.zeros_like(pulses)
+        source_any = np.zeros_like(pulses)
+        target_first[:, :25] = 1
+        target_any[:, :75] = 1
+        source_first[:, :30] = 1
+        source_any[:, :80] = 1
+        target = EpochCounts(pulses, target_first, target_any, np.zeros_like(pulses), target_any)
+        source = EpochCounts(pulses, source_first, source_any, np.zeros_like(pulses), source_any)
+        first = compare_epochs(target, source, 1.0, GroundShare.FIRST_RETURN)
+        any_return = compare_epochs(target, source, 1.0, GroundShare.ANY_RETURN)
+        np.testing.assert_array_equal(first.observed, any_return.observed)
+        np.testing.assert_array_equal(first.baseline, any_return.baseline)
+        self.assertFalse(np.array_equal(first.model, any_return.model))
+
     def test_known_value(self) -> None:
         self.assertAlmostEqual(float(predicted_coverage(np.array([2.0 * 0.5]))[0]), 1 - np.exp(-1.0))
 
@@ -222,10 +242,41 @@ class CoverageV2Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "synthetic.las"
             las.write(path)
-            counts, check = read_epoch(path, grid, GroundShare.ANY_RETURN)
-        self.assertEqual(int(counts.pulses.sum()), 1)
-        self.assertEqual(int(counts.ground_any.sum()), 1)
-        self.assertEqual(check.first_returns, 1)
+            with patch("scripts.eth_coverage_model.CHUNK_POINTS", 2):
+                counts, check = read_epoch(path, grid, GroundShare.ANY_RETURN)
+        self.assertEqual(int(counts.pulses.sum()), 2)
+        self.assertEqual(int(counts.ground_any.sum()), 3)
+        self.assertEqual(int(counts.ground_pulses.sum()), 1)
+        self.assertEqual(check.first_returns, 2)
+
+    def test_v2_preserves_v1_point_arrays_and_tracks_pulse_ground_at_first_cell(self) -> None:
+        from scripts.eth_coverage_model import GroundShare, read_epoch
+
+        header = laspy.LasHeader(point_format=3, version="1.2")
+        header.scales = np.array([0.01, 0.01, 0.01])
+        header.offsets = np.array([0.0, 0.0, 0.0])
+        las = laspy.LasData(header)
+        las.x = np.array([0.5, 1.5])
+        las.y = np.array([9.5, 9.5])
+        las.z = np.array([100.0, 99.0])
+        las.return_number = np.array([1, 2])
+        las.number_of_returns = np.array([2, 2])
+        las.classification = np.array([1, 2])
+        las.point_source_id = np.array([10, 10])
+        las.gps_time = np.array([1.0, 1.0])
+        grid = Grid(0.0, 20.0, 1.0, 20, 20)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "synthetic.las"
+            las.write(path)
+            v1, _ = read_epoch(path, grid)
+            with patch("scripts.eth_coverage_model.CHUNK_POINTS", 1):
+                v2, _ = read_epoch(path, grid, GroundShare.ANY_RETURN)
+        np.testing.assert_array_equal(v1.pulses, v2.pulses)
+        np.testing.assert_array_equal(v1.ground_first, v2.ground_first)
+        np.testing.assert_array_equal(v1.ground_any, v2.ground_any)
+        np.testing.assert_array_equal(v1.canopy_first, v2.canopy_first)
+        self.assertEqual(int(v2.ground_any[10, 1]), 1)
+        self.assertEqual(int(v2.ground_pulses[10, 0]), 1)
 
     def test_pulse_key_includes_gps_time_and_point_source_id(self) -> None:
         from scripts.eth_coverage_model import GroundShare, read_epoch

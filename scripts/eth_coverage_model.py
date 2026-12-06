@@ -62,6 +62,7 @@ class EpochCounts:
     ground_first: np.ndarray
     ground_any: np.ndarray
     canopy_first: np.ndarray
+    ground_pulses: np.ndarray | None = None
 
 
 @dataclass(frozen=True)
@@ -158,9 +159,8 @@ def read_epoch(path: Path, grid: Grid, ground_share: GroundShare = GroundShare.F
             max_rn = max(max_rn, int(rn.max()))
             max_nr = max(max_nr, int(nr.max()))
             index, inside = cell_index(np.asarray(chunk.x), np.asarray(chunk.y), grid)
-            if ground_share is GroundShare.FIRST_RETURN:
-                pulses += count_cells(index, inside & first, size)
-            else:
+            pulses += count_cells(index, inside & first, size)
+            if ground_share is GroundShare.ANY_RETURN:
                 point_source = np.asarray(chunk.point_source_id)
                 gps_time = np.asarray(chunk.gps_time)
                 key_dtype = np.dtype([("gps", gps_time.dtype), ("source", point_source.dtype)])
@@ -171,8 +171,7 @@ def read_epoch(path: Path, grid: Grid, ground_share: GroundShare = GroundShare.F
                 pulse_cells.append(np.where(inside & first, index, -1))
                 pulse_ground.append(ground & inside)
             ground_first += count_cells(index, inside & first & ground, size)
-            if ground_share is GroundShare.FIRST_RETURN:
-                ground_any += count_cells(index, inside & ground, size)
+            ground_any += count_cells(index, inside & ground, size)
             keep = inside & ground
             ground_z += np.bincount(index[keep], weights=np.asarray(chunk.z)[keep], minlength=size)
     if ground_share is GroundShare.ANY_RETURN:
@@ -192,8 +191,7 @@ def read_epoch(path: Path, grid: Grid, ground_share: GroundShare = GroundShare.F
         unique_cells[groups[first_positions]] = sorted_cells[first_positions]
         unique_ground = np.logical_or.reduceat(sorted_ground, np.flatnonzero(starts))
         inside_pulse = unique_cells >= 0
-        pulses = np.bincount(unique_cells[inside_pulse], minlength=size)
-        ground_any = np.bincount(unique_cells[inside_pulse & unique_ground], minlength=size)
+        ground_pulses = np.bincount(unique_cells[inside_pulse & unique_ground], minlength=size)
     shape = (grid.rows, grid.cols)
     window_ground_z = ratio(aggregate(ground_z.reshape(shape), window), aggregate(ground_any.reshape(shape), window)).ravel()
     canopy_first = np.zeros(size, dtype=np.int64)
@@ -209,6 +207,7 @@ def read_epoch(path: Path, grid: Grid, ground_share: GroundShare = GroundShare.F
         ground_first.reshape(shape),
         ground_any.reshape(shape),
         canopy_first.reshape(shape),
+        ground_pulses.reshape(shape) if ground_share is GroundShare.ANY_RETURN else None,
     )
     check = ReturnCheck(points, int(pulses.sum()), last, invalid, max_rn, max_nr)
     return counts, check
@@ -227,6 +226,7 @@ def at_cell(counts: EpochCounts, cell_m: float) -> EpochCounts:
         aggregate(counts.ground_first, factor),
         aggregate(counts.ground_any, factor),
         aggregate(counts.canopy_first, factor),
+        aggregate(counts.ground_pulses, factor) if counts.ground_pulses is not None else None,
     )
 
 
@@ -278,7 +278,9 @@ def compare_epochs(target: EpochCounts, source: EpochCounts, cell_m: float, grou
     block = round(BLOCK_M / cell_m)
     valid = (target.pulses > 0) & (source.pulses > 0)
     valid_int = valid.astype(np.int64)
-    ground_counts = {GroundShare.FIRST_RETURN: source.ground_first, GroundShare.ANY_RETURN: source.ground_any}[ground_share]
+    ground_counts = source.ground_first if ground_share is GroundShare.FIRST_RETURN else source.ground_pulses
+    if ground_counts is None:
+        raise ValueError("any-return ground share requires pulse-level ground counts")
     g_source = expand(ratio(aggregate(ground_counts, window), aggregate(source.pulses, window)), window)
     model_cell = predicted_coverage(target.pulses * g_source)
     target_pulses_valid = np.where(valid, target.pulses, 0)
@@ -296,9 +298,8 @@ def compare_epochs(target: EpochCounts, source: EpochCounts, cell_m: float, grou
         return (aggregate(np.where(valid, values, 0.0), block) / np.maximum(valid_block, 1))[included]
 
     canopy_share = ratio(aggregate(np.where(valid, target.canopy_first, 0), block), aggregate(target_pulses_valid, block))
-    target_ground = {GroundShare.FIRST_RETURN: target.ground_first, GroundShare.ANY_RETURN: target.ground_any}[ground_share]
     return BlockComparison(
-        observed=block_mean((target_ground > 0).astype(np.float64)),
+        observed=block_mean((target.ground_any > 0).astype(np.float64)),
         model=block_mean(model_cell),
         model_window_rho=block_mean(model_window_cell),
         baseline=block_mean(baseline_cell),
@@ -451,6 +452,7 @@ def rasterize(site: str, epochs: list[tuple[str, Path]], out: Path, ground_share
             ground_first=counts.ground_first,
             ground_any=counts.ground_any,
             canopy_first=counts.canopy_first,
+            ground_pulses=counts.ground_pulses if counts.ground_pulses is not None else np.zeros_like(counts.pulses),
         )
         per_grid: dict[str, object] = {}
         for cell_m in GRID_CELLS_M:
@@ -469,7 +471,8 @@ def rasterize(site: str, epochs: list[tuple[str, Path]], out: Path, ground_share
 
 def load_epoch(path: Path, ground_share: GroundShare = GroundShare.FIRST_RETURN) -> EpochCounts:
     with np.load(path) as data:
-        return EpochCounts(data["pulses"], data["ground_first"], data["ground_any"], data["canopy_first"])
+        ground_pulses = data["ground_pulses"] if ground_share is GroundShare.ANY_RETURN else None
+        return EpochCounts(data["pulses"], data["ground_first"], data["ground_any"], data["canopy_first"], ground_pulses)
 
 
 def dispersion_flags(epochs: dict[tuple[str, str], EpochCounts]) -> dict[str, object]:
@@ -569,12 +572,7 @@ def run_tests(out: Path, ground_share: GroundShare = GroundShare.FIRST_RETURN, p
         "dispersion_rule": {"limit": DISPERSION_LIMIT, "by_prediction": dispersion_flags(epochs)},
         "diagnostics": diagnostics,
     }
-    if ground_share is GroundShare.ANY_RETURN:
-        if preregistration is None:
-            raise ValueError("v2 evaluation requires a preregistration file")
-        summary["preregistration_sha256"] = hashlib.sha256(preregistration.read_bytes()).hexdigest()
-    else:
-        summary["preregistration_sha256"] = hashlib.sha256(preregistration.read_bytes()).hexdigest()
+    summary["preregistration_sha256"] = hashlib.sha256(preregistration.read_bytes()).hexdigest()
     (out / output_summary).write_text(json.dumps(summary, indent=2))
     plot(comparisons, results, out / output_plot)
     if suffix:
@@ -585,7 +583,7 @@ def run_tests(out: Path, ground_share: GroundShare = GroundShare.FIRST_RETURN, p
 def write_results_v2(summary: dict[str, object], out: Path) -> None:
     results = summary["results"]
     verdict = summary["falsification"]
-    v1 = json.loads((out.parent / "coverage" / "coverage_summary.json").read_text())
+    v1 = json.loads((out / "coverage_summary.json").read_text())
     lines = ["# Coverage model v2 results", "", f"Preregistration SHA-256: `{summary['preregistration_sha256']}`", "", f"Verdict: **{'REJECTED' if verdict['rejected'] else 'NOT REJECTED'}**", "", "| Prediction | Grid | v1 MAE (pp) | v2 MAE (pp) | v2 MAE paired 95% CI (pp) | v1 baseline (pp) | v2 baseline (pp) |", "|---|---:|---:|---:|---:|---:|---:|"]
     for prediction in PREDICTIONS:
         for key in ("1m", "2m"):
@@ -604,7 +602,7 @@ def write_results_v2(summary: dict[str, object], out: Path) -> None:
         for key in ("1m", "2m"):
             item = summary["dispersion_rule"]["by_prediction"][prediction.name][key]
             lines.append(f"- {prediction.name} {key}: max dispersion {item['max_global_dispersion']:.3f}; mean approximation only: {item['mean_approximation_only']}")
-    (out / "RESULTS.md").write_text("\n".join(lines) + "\n")
+    (out / "RESULTS_v2.md").write_text("\n".join(lines) + "\n")
 
 
 def main() -> None:
