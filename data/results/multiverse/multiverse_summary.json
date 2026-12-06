@@ -1,0 +1,166 @@
+{
+  "veluwe": {
+    "runs": 10,
+    "baseline": {
+      "cell_m": 1.0,
+      "max_slope_deg": 5.0,
+      "min_ground_points": 2,
+      "lod_confidence_pct": 95,
+      "patch_area_m2": 20.0
+    },
+    "baseline_flagged_pct": 2.220742628264663,
+    "flagged_pct": {
+      "min": 1.2248945026253346,
+      "median": 2.499300172406125,
+      "max": 17.609624395335878
+    },
+    "offset_m": {
+      "min": -0.03958787878787717,
+      "median": -0.03937761260479267,
+      "max": -0.03871847265221717
+    },
+    "nmad_m": {
+      "min": 0.035864344725224546,
+      "median": 0.0412198099999857,
+      "max": 0.042225316923051634
+    },
+    "influence_ranked": [
+      {
+        "rank": 1,
+        "decision": "lod_confidence_pct",
+        "baseline_value": 95.0,
+        "flagged_pct_by_value": {
+          "68": 17.609624395335878,
+          "95": 2.220742628264663
+        },
+        "range_pp": 15.388881767071215
+      },
+      {
+        "rank": 2,
+        "decision": "patch_area_m2",
+        "baseline_value": 20.0,
+        "flagged_pct_by_value": {
+          "0": 8.262543919086848,
+          "20": 2.220742628264663,
+          "50": 1.2248945026253346
+        },
+        "range_pp": 7.037649416461514
+      },
+      {
+        "rank": 3,
+        "decision": "cell_m",
+        "baseline_value": 1.0,
+        "flagged_pct_by_value": {
+          "1": 2.220742628264663,
+          "2": 3.83138523419459,
+          "5": 5.892713365539453
+        },
+        "range_pp": 3.6719707372747896
+      },
+      {
+        "rank": 4,
+        "decision": "max_slope_deg",
+        "baseline_value": 5.0,
+        "flagged_pct_by_value": {
+          "3": 2.777857716547587,
+          "5": 2.220742628264663,
+          "10": 2.0126256746468814
+        },
+        "range_pp": 0.7652320419007057
+      },
+      {
+        "rank": 5,
+        "decision": "min_ground_points",
+        "baseline_value": 2.0,
+        "flagged_pct_by_value": {
+          "1": 2.0295000222375124,
+          "2": 2.220742628264663,
+          "4": 2.160701344977069
+        },
+        "range_pp": 0.1912426060271506
+      }
+    ]
+  },
+  "janowskie": {
+    "runs": 10,
+    "baseline": {
+      "cell_m": 2.0,
+      "max_slope_deg": 5.0,
+      "min_ground_points": 2,
+      "lod_confidence_pct": 95,
+      "patch_area_m2": 20.0
+    },
+    "baseline_flagged_pct": 3.9707916786301585,
+    "flagged_pct": {
+      "min": 2.7757800762850033,
+      "median": 3.93783769674506,
+      "max": 18.13774111873874
+    },
+    "offset_m": {
+      "min": 0.25499999999999545,
+      "median": 0.2573076923076769,
+      "max": 0.25924107142847674
+    },
+    "nmad_m": {
+      "min": 0.058051208196115166,
+      "median": 0.06396088461539776,
+      "max": 0.06550572549015055
+    },
+    "influence_ranked": [
+      {
+        "rank": 1,
+        "decision": "lod_confidence_pct",
+        "baseline_value": 95.0,
+        "flagged_pct_by_value": {
+          "68": 18.13774111873874,
+          "95": 3.9707916786301585
+        },
+        "range_pp": 14.166949440108583
+      },
+      {
+        "rank": 2,
+        "decision": "cell_m",
+        "baseline_value": 2.0,
+        "flagged_pct_by_value": {
+          "1": 2.7757800762850033,
+          "2": 3.9707916786301585,
+          "5": 7.302960038436632
+        },
+        "range_pp": 4.527179962151629
+      },
+      {
+        "rank": 3,
+        "decision": "patch_area_m2",
+        "baseline_value": 20.0,
+        "flagged_pct_by_value": {
+          "0": 6.774816632298817,
+          "20": 3.9707916786301585,
+          "50": 3.1688026937433116
+        },
+        "range_pp": 3.6060139385555057
+      },
+      {
+        "rank": 4,
+        "decision": "min_ground_points",
+        "baseline_value": 2.0,
+        "flagged_pct_by_value": {
+          "1": 3.8689932395395576,
+          "2": 3.9707916786301585,
+          "4": 3.6242854532640756
+        },
+        "range_pp": 0.3465062253660829
+      },
+      {
+        "rank": 5,
+        "decision": "max_slope_deg",
+        "baseline_value": 5.0,
+        "flagged_pct_by_value": {
+          "3": 4.062801806269739,
+          "5": 3.9707916786301585,
+          "10": 3.9048837148599618
+        },
+        "range_pp": 0.15791809140977753
+      }
+    ]
+  }
+}
