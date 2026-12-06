@@ -15,7 +15,7 @@ Every number below points to the file it comes from. `data/results/synthesis/FIN
 
 ---
 
-## 1. A naive threshold flags 1.7–4.8× more change than the data support (figure A)
+## 1. A naive threshold inflates change when the surveys are noisy, and only then (figure A)
 
 The method subtracts the stable-ground offset first. A cell counts as changed only if its difference exceeds a per-cell 95% level of detection (LoD95), built from point counts and slope. Isolated patches under 20 m² are removed.
 
@@ -28,6 +28,18 @@ The method subtracts the stable-ground offset first. A cell counts as changed on
 **Replication.** The direction holds on all four tiles. The size depends on the tile, so it is a range, not a constant. Without the datum correction, the naive threshold flags 96.6% of Janowskie 1 as changed.
 
 Sources: `data/results/{veluwe-1m,veluwe2-1m,janowskie-2m,janowskie2-2m}/dod_summary.json` and `data/results/replication/RESULTS.md`.
+
+**A pre-registered prediction failed.** Before downloading a third Veluwe tile, I wrote down seven predictions with intervals and a scoring rule. Four of seven hit. The key prediction missed: inflation came out at ×1.00 against a predicted 1.4–3.5. The verdict is therefore **not confirmed** (`data/results/tile3/RESULTS.md`).
+
+**Why: inflation follows survey precision.** I then processed four AHN generations of tile 1 (AHN2, 3, 4 and 6):
+
+| Pair | NMAD, stable ground | Median LoD95 | Naive 10 cm | LoD95 + patch filter | Inflation |
+|---|---|---|---|---|---|
+| AHN2 → AHN3 | 6.2 cm | 12.8 cm | 14.97% | 2.58% | ×5.81 |
+| AHN3 → AHN4 | 3.9 cm | 8.0 cm | 6.58% | 3.10% | ×2.13 |
+| AHN4 → AHN6 | 2.2 cm | 4.6 cm | 1.94% | 2.01% | ×0.96 |
+
+The area flagged after the LoD95 + patch filter stays at 2–3% for every pair, while the naive area moves with survey noise. Across all 9 pairs in the project, the median LoD95 and the inflation are rank-correlated (Spearman ρ = 0.85, p = 0.004). Once LoD95 falls below the fixed 10 cm threshold, the naive rule becomes the stricter one and inflation disappears. This explanation came after the failed prediction, so it is post hoc. The 9 pairs share epochs and tiles, so they are not independent (`data/results/timeseries/RESULTS.md`).
 
 ## 2. Below 10 cm, roads under canopy are mostly invisible (figure B)
 
@@ -45,6 +57,10 @@ Forest detection rate, 3 m wide road:
 A 6 m wide road is detected slightly more often: 51% at 10 cm and 93% at 20 cm at full density. No false positives appeared at 0 cm. The open stratum had at most 5 polygons per cell, so it is flagged as underpowered.
 
 Source: `data/results/inject/recovery_summary.json`.
+
+**Point-based comparison (M3C2).** On the same 2 m core points, M3C2 (Lague et al. 2013) and the raster DoD agree closely on the size of change: Spearman ρ = 0.82 at Veluwe and 0.92 at Janowskie. M3C2 also gives a value in 14–27% of places where the raster has no data. It detects shallow injected roads more often, for example 80% against 40% for a 3 m road 10 cm deep. That comparison used one layout of about 10 roads per cell, so it is only an indication. M3C2 flags 4–7× more area on the real tiles, mostly because it has no patch filter (`data/results/m3c2/`).
+
+**New roads from two surveys.** A detector keeps the elongated lowering patches of the DoD. It finds injected roads almost as often as the DoD itself does: 42.5% at 10 cm, 70% at 20 cm and 90% at 40 cm (3 m, forest). On the real tiles it marks 11–62 candidates per km². These are unverified until they are checked against forest records or in the field (`data/results/new_roads/`).
 
 ## 3. The analyst's confidence level matters more than any other choice (figure C)
 
@@ -103,7 +119,7 @@ On Janowskie sheet 1, the leaf-on 2025 survey covers less ground than the 2013 s
 
 ## Limits
 
-- **Sample size.** Four tiles of about 1 km² in two regions are case studies, not a population estimate.
+- **Sample size.** Five tiles of about 1 km² in two regions are case studies, not a population estimate.
 - **Assumed uncertainty.** LoD assumes 10 cm of horizontal uncertainty; this is not measured.
 - **Bootstrap.** Intervals assume that 100 m blocks are independent.
 - **Novelty.** I found no prior work on injection–recovery with a real pair of ALS epochs, or on a multiverse over DoD decisions. I searched the web and Crossref, but not Scopus or WoS (`docs/LITERATURE_check_2026-12-06.md`).
