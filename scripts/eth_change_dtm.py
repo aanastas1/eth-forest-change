@@ -75,6 +75,21 @@ def slope_deg(dtm: np.ndarray, cell: float) -> np.ndarray:
     return np.degrees(np.arctan(np.hypot(dz_dx, dz_dy)))
 
 
+def stable_mask(
+    early: GroundRaster,
+    late: GroundRaster,
+    cell: float,
+    max_slope_deg: float = STABLE_MAX_SLOPE_DEG,
+    min_ground_points: int = STABLE_MIN_GROUND_POINTS,
+) -> np.ndarray:
+    return (
+        np.isfinite(late.mean_z - early.mean_z)
+        & (slope_deg(late.mean_z, cell) < max_slope_deg)
+        & (early.count >= min_ground_points)
+        & (late.count >= min_ground_points)
+    )
+
+
 def nmad(values: np.ndarray) -> float:
     return float(1.4826 * np.median(np.abs(values - np.median(values))))
 
@@ -132,13 +147,7 @@ def main() -> None:
     late = ground_raster(args.late, grid)
 
     raw_diff = late.mean_z - early.mean_z
-    slope = slope_deg(late.mean_z, grid.cell)
-    stable = (
-        np.isfinite(raw_diff)
-        & (slope < STABLE_MAX_SLOPE_DEG)
-        & (early.count >= STABLE_MIN_GROUND_POINTS)
-        & (late.count >= STABLE_MIN_GROUND_POINTS)
-    )
+    stable = stable_mask(early, late, grid.cell)
     stable_rows, stable_cols = np.nonzero(stable)
     stable_diff = raw_diff[stable]
     plane = robust_plane(stable_rows, stable_cols, stable_diff, grid)

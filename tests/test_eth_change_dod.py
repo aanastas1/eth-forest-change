@@ -8,6 +8,7 @@ import numpy as np
 from scripts.eth_change_dod import (
     Inputs,
     RasterGrid,
+    area_summary,
     compute_dod,
     filter_patches,
     summarize,
@@ -97,6 +98,39 @@ class ChangeDetectionTests(unittest.TestCase):
         self.assertEqual(int(filtered[3, 3]), 3)
         self.assertEqual(patches["lowering"]["after"], 0)
         self.assertEqual(patches["raising"]["after"], 1)
+
+    def test_patch_filter_keeps_exact_minimum_area(self) -> None:
+        classes = np.ones((5, 20), dtype=np.uint8)
+        classes[0, :20] = 2
+        classes[3, :19] = 3
+        filtered, _ = filter_patches(classes, 1.0)
+        self.assertTrue(np.all(filtered[0, :20] == 2))
+        self.assertTrue(np.all(filtered[3, :19] == 1))
+
+    def test_area_summary_excludes_invalid_nonzero_class(self) -> None:
+        classes = np.array([[2, 2, 1, 0]], dtype=np.uint8)
+        valid = np.array([[True, False, True, False]])
+        summary = area_summary(classes, valid, 1.0)
+        self.assertEqual(summary["lowering"]["area_m2"], 1.0)
+        self.assertEqual(summary["lowering"]["valid_area_pct"], 50.0)
+        self.assertLessEqual(float(summary["lowering"]["valid_area_pct"]), 100.0)
+
+    def test_explicit_lod_multipliers_scale_combined_sigma(self) -> None:
+        diff = np.zeros((3, 3))
+        counts = np.full((3, 3), 2)
+        dtm = np.tile(np.array([0.0, 0.1, 0.2]), (3, 1))
+        inputs = self.inputs(diff, counts, counts, dtm, nmad=0.1)
+        lod_one = compute_dod(inputs, lod_multiplier=1.0)[1]
+        lod_196 = compute_dod(inputs, lod_multiplier=1.96)[1]
+        sigma_counts = 0.1
+        sigma_slope = 0.1 * np.tan(np.arctan(0.1))
+        expected = np.sqrt(sigma_counts**2 + sigma_slope**2)
+        self.assertAlmostEqual(float(lod_one[1, 1]), expected, places=14)
+        self.assertAlmostEqual(float(lod_196[1, 1]), 1.96 * expected, places=14)
+        between = (lod_one[1, 1] + lod_196[1, 1]) / 2.0
+        changed = self.inputs(np.full((3, 3), between), counts, counts, dtm, nmad=0.1)
+        self.assertEqual(int(compute_dod(changed, lod_multiplier=1.0)[2][1, 1]), 3)
+        self.assertEqual(int(compute_dod(changed, lod_multiplier=1.96)[2][1, 1]), 1)
 
     def test_offset_corrected_naive_percentage_removes_offset_only_flags(self) -> None:
         raw = np.full((2, 2), 0.3)

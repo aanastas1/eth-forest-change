@@ -82,7 +82,7 @@ def slope_degrees(dtm: np.ndarray, cell_m: float) -> np.ndarray:
     return np.degrees(np.arctan(np.hypot(dz_dx, dz_dy)))
 
 
-def compute_dod(inputs: Inputs) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+def compute_dod(inputs: Inputs, lod_multiplier: float = LOD_MULTIPLIER) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     dod = inputs.diff_raw - inputs.stable_median_diff_m
     stable_counts_early = inputs.count_early[inputs.stable]
     stable_counts_late = inputs.count_late[inputs.stable]
@@ -96,7 +96,7 @@ def compute_dod(inputs: Inputs) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.
     )
     slope = slope_degrees(inputs.dtm_late, inputs.grid.cell_m)
     sigma_slope = HORIZONTAL_UNCERTAINTY_M * np.tan(np.radians(slope))
-    lod95 = LOD_MULTIPLIER * np.sqrt(sigma_counts**2 + sigma_slope**2)
+    lod95 = lod_multiplier * np.sqrt(sigma_counts**2 + sigma_slope**2)
     valid = np.isfinite(dod) & counts_valid & np.isfinite(lod95)
     classes = np.zeros(dod.shape, dtype=np.uint8)
     classes[valid] = 1
@@ -105,9 +105,11 @@ def compute_dod(inputs: Inputs) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.
     return dod, lod95, classes, valid
 
 
-def filter_patches(classes: np.ndarray, cell_m: float) -> tuple[np.ndarray, dict[str, dict[str, int]]]:
+def filter_patches(
+    classes: np.ndarray, cell_m: float, min_area_m2: float = MIN_PATCH_AREA_M2
+) -> tuple[np.ndarray, dict[str, dict[str, int]]]:
     filtered = classes.copy()
-    minimum_cells = MIN_PATCH_AREA_M2 / (cell_m * cell_m)
+    minimum_cells = min_area_m2 / (cell_m * cell_m)
     patch_counts: dict[str, dict[str, int]] = {}
     for class_id, label_name in ((2, "lowering"), (3, "raising")):
         labels, count = ndimage.label(classes == class_id, structure=PATCH_STRUCTURE)
@@ -122,7 +124,9 @@ def area_summary(classes: np.ndarray, valid: np.ndarray, cell_area: float) -> di
     valid_area = float(valid.sum()) * cell_area
     result: dict[str, dict[str, float]] = {}
     for class_id, name in ((0, "uncertain"), (1, "no_detectable_change"), (2, "lowering"), (3, "raising")):
-        area = float((classes == class_id).sum()) * cell_area
+        class_cells = classes == class_id
+        area_cells = class_cells if class_id == 0 else class_cells & valid
+        area = float(area_cells.sum()) * cell_area
         result[name] = {
             "area_m2": area,
             "valid_area_pct": 100.0 * area / valid_area if valid_area and class_id != 0 else None,
