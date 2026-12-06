@@ -1,0 +1,695 @@
+{
+  "veluwe": {
+    "early": "data/raw/ahn-veluwe-177000_454000/AHN3_C_177000_454000.COPC.LAZ",
+    "late": "data/raw/ahn-veluwe-177000_454000/AHN6_2025_C_177000_454000.COPC.LAZ",
+    "crs": "EPSG:28992",
+    "raster_cell_m": 1.0,
+    "core_cell_m": 2.0,
+    "normal_scale_m": 4.0,
+    "projection_scale_m": 2.0,
+    "crop_m": null,
+    "comparison": {
+      "core_points": 241545,
+      "normal_skipped_fewer_than_five_neighbours": 895,
+      "stable_core_points": 161548,
+      "stable_offset_m": -0.039427310680586594,
+      "registration_nmad_m": 0.03677694169176659,
+      "insufficient_projection_points": 20662,
+      "m3c2_significant_pct": 12.940445879649754,
+      "dod_significant_pct": 1.8816369620567597,
+      "both_significant_pct": 1.6738081930903144,
+      "insufficient_pct": 8.554099650168705,
+      "spearman_rho": 0.8223272047482535,
+      "spearman_pvalue": 0.0,
+      "spearman_n": 196129,
+      "dod_nodata_m3c2_value_pct": 13.968411683123227,
+      "m3c2_lod95_m": {
+        "median": 0.06110080056462751,
+        "p05": 0.04597588366157571,
+        "p95": 0.09435242751831713
+      }
+    },
+    "injection": {
+      "layout_seed": 0,
+      "polygons_total": 106,
+      "densities": {
+        "full": {
+          "3|forest": [
+            {
+              "depth_m": 0.0,
+              "m3c2_detection_rate": 0.0,
+              "m3c2_ci95": [
+                0.0,
+                0.0
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 42
+            },
+            {
+              "depth_m": 0.05,
+              "m3c2_detection_rate": 0.09090909090909091,
+              "m3c2_ci95": [
+                0.0,
+                0.2727272727272727
+              ],
+              "m3c2_n_polygons": 11,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 42
+            },
+            {
+              "depth_m": 0.1,
+              "m3c2_detection_rate": 0.8,
+              "m3c2_ci95": [
+                0.5,
+                1.0
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.4,
+              "raster_ci95": [
+                0.2564102564102564,
+                0.5476785714285711
+              ],
+              "raster_n_polygons": 40
+            },
+            {
+              "depth_m": 0.2,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.825,
+              "raster_ci95": [
+                0.7,
+                0.925
+              ],
+              "raster_n_polygons": 40
+            },
+            {
+              "depth_m": 0.4,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.95,
+              "raster_ci95": [
+                0.8717948717948718,
+                1.0
+              ],
+              "raster_n_polygons": 40
+            }
+          ],
+          "3|open": [
+            {
+              "depth_m": 0.0,
+              "m3c2_detection_rate": null,
+              "m3c2_ci95": [
+                null,
+                null
+              ],
+              "m3c2_n_polygons": 0,
+              "raster_detection_rate": null,
+              "raster_ci95": [
+                null,
+                null
+              ],
+              "raster_n_polygons": 0
+            },
+            {
+              "depth_m": 0.05,
+              "m3c2_detection_rate": null,
+              "m3c2_ci95": [
+                null,
+                null
+              ],
+              "m3c2_n_polygons": 0,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 1
+            },
+            {
+              "depth_m": 0.1,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 1,
+              "raster_detection_rate": 0.5,
+              "raster_ci95": [
+                0.0,
+                1.0
+              ],
+              "raster_n_polygons": 2
+            },
+            {
+              "depth_m": 0.2,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 1,
+              "raster_detection_rate": 0.6666666666666666,
+              "raster_ci95": [
+                0.0,
+                1.0
+              ],
+              "raster_n_polygons": 3
+            },
+            {
+              "depth_m": 0.4,
+              "m3c2_detection_rate": null,
+              "m3c2_ci95": [
+                null,
+                null
+              ],
+              "m3c2_n_polygons": 0,
+              "raster_detection_rate": 1.0,
+              "raster_ci95": [
+                1.0,
+                1.0
+              ],
+              "raster_n_polygons": 1
+            }
+          ],
+          "6|forest": [
+            {
+              "depth_m": 0.0,
+              "m3c2_detection_rate": 0.0,
+              "m3c2_ci95": [
+                0.0,
+                0.0
+              ],
+              "m3c2_n_polygons": 8,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 35
+            },
+            {
+              "depth_m": 0.05,
+              "m3c2_detection_rate": 0.1,
+              "m3c2_ci95": [
+                0.0,
+                0.3
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.027777777777777776,
+              "raster_ci95": [
+                0.0,
+                0.08333333333333333
+              ],
+              "raster_n_polygons": 36
+            },
+            {
+              "depth_m": 0.1,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 9,
+              "raster_detection_rate": 0.5128205128205128,
+              "raster_ci95": [
+                0.358974358974359,
+                0.675
+              ],
+              "raster_n_polygons": 39
+            },
+            {
+              "depth_m": 0.2,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 11,
+              "raster_detection_rate": 0.9302325581395349,
+              "raster_ci95": [
+                0.8408165961945032,
+                1.0
+              ],
+              "raster_n_polygons": 43
+            },
+            {
+              "depth_m": 0.4,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 1.0,
+              "raster_ci95": [
+                1.0,
+                1.0
+              ],
+              "raster_n_polygons": 39
+            }
+          ],
+          "6|open": [
+            {
+              "depth_m": 0.0,
+              "m3c2_detection_rate": 0.0,
+              "m3c2_ci95": [
+                0.0,
+                0.0
+              ],
+              "m3c2_n_polygons": 2,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 5
+            },
+            {
+              "depth_m": 0.05,
+              "m3c2_detection_rate": 0.0,
+              "m3c2_ci95": [
+                0.0,
+                0.0
+              ],
+              "m3c2_n_polygons": 1,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 5
+            },
+            {
+              "depth_m": 0.1,
+              "m3c2_detection_rate": 0.5,
+              "m3c2_ci95": [
+                0.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 2,
+              "raster_detection_rate": 0.5,
+              "raster_ci95": [
+                0.0,
+                1.0
+              ],
+              "raster_n_polygons": 2
+            },
+            {
+              "depth_m": 0.2,
+              "m3c2_detection_rate": null,
+              "m3c2_ci95": [
+                null,
+                null
+              ],
+              "m3c2_n_polygons": 0,
+              "raster_detection_rate": null,
+              "raster_ci95": [
+                null,
+                null
+              ],
+              "raster_n_polygons": 0
+            },
+            {
+              "depth_m": 0.4,
+              "m3c2_detection_rate": null,
+              "m3c2_ci95": [
+                null,
+                null
+              ],
+              "m3c2_n_polygons": 0,
+              "raster_detection_rate": 1.0,
+              "raster_ci95": [
+                1.0,
+                1.0
+              ],
+              "raster_n_polygons": 3
+            }
+          ]
+        },
+        "thinned": {
+          "3|forest": [
+            {
+              "depth_m": 0.0,
+              "m3c2_detection_rate": 0.0,
+              "m3c2_ci95": [
+                0.0,
+                0.0
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 42
+            },
+            {
+              "depth_m": 0.05,
+              "m3c2_detection_rate": 0.09090909090909091,
+              "m3c2_ci95": [
+                0.0,
+                0.2727272727272727
+              ],
+              "m3c2_n_polygons": 11,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 42
+            },
+            {
+              "depth_m": 0.1,
+              "m3c2_detection_rate": 0.8,
+              "m3c2_ci95": [
+                0.5,
+                1.0
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.275,
+              "raster_ci95": [
+                0.14634146341463414,
+                0.425
+              ],
+              "raster_n_polygons": 40
+            },
+            {
+              "depth_m": 0.2,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.6,
+              "raster_ci95": [
+                0.45,
+                0.75
+              ],
+              "raster_n_polygons": 40
+            },
+            {
+              "depth_m": 0.4,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.8,
+              "raster_ci95": [
+                0.6827286585365854,
+                0.9024390243902439
+              ],
+              "raster_n_polygons": 40
+            }
+          ],
+          "3|open": [
+            {
+              "depth_m": 0.0,
+              "m3c2_detection_rate": null,
+              "m3c2_ci95": [
+                null,
+                null
+              ],
+              "m3c2_n_polygons": 0,
+              "raster_detection_rate": null,
+              "raster_ci95": [
+                null,
+                null
+              ],
+              "raster_n_polygons": 0
+            },
+            {
+              "depth_m": 0.05,
+              "m3c2_detection_rate": null,
+              "m3c2_ci95": [
+                null,
+                null
+              ],
+              "m3c2_n_polygons": 0,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 1
+            },
+            {
+              "depth_m": 0.1,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 1,
+              "raster_detection_rate": 0.5,
+              "raster_ci95": [
+                0.0,
+                1.0
+              ],
+              "raster_n_polygons": 2
+            },
+            {
+              "depth_m": 0.2,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 1,
+              "raster_detection_rate": 1.0,
+              "raster_ci95": [
+                1.0,
+                1.0
+              ],
+              "raster_n_polygons": 3
+            },
+            {
+              "depth_m": 0.4,
+              "m3c2_detection_rate": null,
+              "m3c2_ci95": [
+                null,
+                null
+              ],
+              "m3c2_n_polygons": 0,
+              "raster_detection_rate": 1.0,
+              "raster_ci95": [
+                1.0,
+                1.0
+              ],
+              "raster_n_polygons": 1
+            }
+          ],
+          "6|forest": [
+            {
+              "depth_m": 0.0,
+              "m3c2_detection_rate": 0.0,
+              "m3c2_ci95": [
+                0.0,
+                0.0
+              ],
+              "m3c2_n_polygons": 8,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 35
+            },
+            {
+              "depth_m": 0.05,
+              "m3c2_detection_rate": 0.1,
+              "m3c2_ci95": [
+                0.0,
+                0.3
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.027777777777777776,
+              "raster_ci95": [
+                0.0,
+                0.08333333333333333
+              ],
+              "raster_n_polygons": 36
+            },
+            {
+              "depth_m": 0.1,
+              "m3c2_detection_rate": 0.8888888888888888,
+              "m3c2_ci95": [
+                0.625,
+                1.0
+              ],
+              "m3c2_n_polygons": 9,
+              "raster_detection_rate": 0.38461538461538464,
+              "raster_ci95": [
+                0.23076923076923078,
+                0.5476190476190477
+              ],
+              "raster_n_polygons": 39
+            },
+            {
+              "depth_m": 0.2,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 11,
+              "raster_detection_rate": 0.6976744186046512,
+              "raster_ci95": [
+                0.5555555555555556,
+                0.8372093023255814
+              ],
+              "raster_n_polygons": 43
+            },
+            {
+              "depth_m": 0.4,
+              "m3c2_detection_rate": 1.0,
+              "m3c2_ci95": [
+                1.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 10,
+              "raster_detection_rate": 0.8974358974358975,
+              "raster_ci95": [
+                0.7948717948717948,
+                0.975
+              ],
+              "raster_n_polygons": 39
+            }
+          ],
+          "6|open": [
+            {
+              "depth_m": 0.0,
+              "m3c2_detection_rate": 0.0,
+              "m3c2_ci95": [
+                0.0,
+                0.0
+              ],
+              "m3c2_n_polygons": 2,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 5
+            },
+            {
+              "depth_m": 0.05,
+              "m3c2_detection_rate": 0.0,
+              "m3c2_ci95": [
+                0.0,
+                0.0
+              ],
+              "m3c2_n_polygons": 1,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 5
+            },
+            {
+              "depth_m": 0.1,
+              "m3c2_detection_rate": 0.5,
+              "m3c2_ci95": [
+                0.0,
+                1.0
+              ],
+              "m3c2_n_polygons": 2,
+              "raster_detection_rate": 0.0,
+              "raster_ci95": [
+                0.0,
+                0.0
+              ],
+              "raster_n_polygons": 2
+            },
+            {
+              "depth_m": 0.2,
+              "m3c2_detection_rate": null,
+              "m3c2_ci95": [
+                null,
+                null
+              ],
+              "m3c2_n_polygons": 0,
+              "raster_detection_rate": null,
+              "raster_ci95": [
+                null,
+                null
+              ],
+              "raster_n_polygons": 0
+            },
+            {
+              "depth_m": 0.4,
+              "m3c2_detection_rate": null,
+              "m3c2_ci95": [
+                null,
+                null
+              ],
+              "m3c2_n_polygons": 0,
+              "raster_detection_rate": 1.0,
+              "raster_ci95": [
+                1.0,
+                1.0
+              ],
+              "raster_n_polygons": 3
+            }
+          ]
+        }
+      }
+    }
+  },
+  "janowskie": {
+    "early": "data/raw/gugik-M-34-57-B-b-1-4-2-2013/5406_514269_M-34-57-B-b-1-4-2.laz",
+    "late": "data/raw/gugik-M-34-57-B-b-1-4-2-2025/83501_1762551_M-34-57-B-b-1-4-2.laz",
+    "crs": "EPSG:2180",
+    "raster_cell_m": 2.0,
+    "core_cell_m": 2.0,
+    "normal_scale_m": 4.0,
+    "projection_scale_m": 2.0,
+    "crop_m": null,
+    "comparison": {
+      "core_points": 281228,
+      "normal_skipped_fewer_than_five_neighbours": 4128,
+      "stable_core_points": 134146,
+      "stable_offset_m": 0.2566535860554614,
+      "registration_nmad_m": 0.06293434974377485,
+      "insufficient_projection_points": 117200,
+      "m3c2_significant_pct": 7.606995036056154,
+      "dod_significant_pct": 2.1633692235481528,
+      "both_significant_pct": 1.9333067831083677,
+      "insufficient_pct": 41.674370973018334,
+      "spearman_rho": 0.9244634472803858,
+      "spearman_pvalue": 0.0,
+      "spearman_n": 120350,
+      "dod_nodata_m3c2_value_pct": 27.465259504743482,
+      "m3c2_lod95_m": {
+        "median": 0.09368483759762289,
+        "p05": 0.07724931556167922,
+        "p95": 0.13856016584127015
+      }
+    },
+    "injection": {
+      "layout_seed": 0,
+      "polygons_total": 0,
+      "densities": {}
+    }
+  }
+}
