@@ -1,71 +1,74 @@
 from __future__ import annotations
 
-import csv
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-import numpy as np
-from scripts.eth_figures import NumberSource
-import rasterio
-from rasterio.transform import from_origin
-
-from scripts.eth_figures import draw_coverage, draw_detection, draw_dod, draw_multiverse, load_coverage, load_detection, load_multiverse
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+from scripts.eth_figures import Ledger, load_coverage, load_detection, load_inflation, load_multiverse
 
 
 class FigureLoaderTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name)
+        self.results = self.root / "data/results"
+        self.ledger = Ledger(self.root)
 
     def tearDown(self) -> None:
         self.temporary.cleanup()
 
-    def test_detection_loader_and_missing_file(self) -> None:
-        path = self.root / "recovery_summary.json"
-        path.write_text(json.dumps({"cells": [{"depth_m": 0.2, "width_m": 1.0, "density": "full", "stratum": "forest", "detection_rate": 0.8, "ci_low": 0.6, "ci_high": 0.9, "n_polygons": 10, "n_blocks": 3}], "false_positive_rate": {}, "thinned_ground_density_median": 2.0}))
-        self.assertEqual(load_detection(path)[0].detection_rate, 0.8)
-        with self.assertRaisesRegex(FileNotFoundError, "Required injection recovery summary"):
-            load_detection(self.root / "missing.json")
+    def write(self, relative: str, document: object) -> Path:
+        path = self.results / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(document))
+        return path
 
-    def test_coverage_loader_and_findings_trace(self) -> None:
-        path = self.root / "coverage.json"
-        path.write_text(json.dumps({"results": {"P1": {"1m": {"cell_m": 1.0, "observed_mean_pct": 90.0, "model_mean_pct": 80.0}}}}))
-        points = load_coverage(path)
-        self.assertEqual(points[0].observed, 90.0)
-        figure, axis = plt.subplots()
-        numbers: dict[str, NumberSource] = {}
-        draw_coverage(axis, path, numbers)
-        self.assertEqual(numbers["coverage.P1.1m.observed_pct"].json_key_path, "results.P1.1m.observed_mean_pct")
-        plt.close(figure)
+    def test_inflation_reads_every_tile_and_records_sources(self) -> None:
+        for index, folder in enumerate(("veluwe-1m", "veluwe2-1m", "janowskie-2m", "janowskie2-2m")):
+            self.write(f"{folder}/dod_summary.json", {"naive_offset_corrected_pct": 10.0 + index, "filtered_flagged_pct": 2.0, "inflation_factor_offset_corrected": (10.0 + index) / 2.0})
+        tiles = load_inflation(self.results, self.ledger)
+        self.assertEqual([tile.inflation for tile in tiles], [5.0, 5.5, 6.0, 6.5])
+        source = self.ledger.numbers["inflation.janowskie2-2m.factor"]
+        self.assertEqual(source.source_file, "data/results/janowskie2-2m/dod_summary.json")
+        self.assertEqual(source.key_path, "inflation_factor_offset_corrected")
 
-    def test_multiverse_loader(self) -> None:
-        path = self.root / "multiverse.csv"
-        with path.open("w", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=["site", "varied", "cell_m", "flagged_pct"])
-            writer.writeheader()
-            writer.writerow({"site": "veluwe", "varied": "cell_m", "cell_m": 1, "flagged_pct": 10})
-            writer.writerow({"site": "janowskie", "varied": "cell_m", "cell_m": 2, "flagged_pct": 20})
-        self.assertEqual(len(load_multiverse(path)), 2)
+    def test_inflation_rejects_non_numeric_value(self) -> None:
+        for folder in ("veluwe-1m", "veluwe2-1m", "janowskie-2m", "janowskie2-2m"):
+            self.write(f"{folder}/dod_summary.json", {"naive_offset_corrected_pct": 1.0, "filtered_flagged_pct": 0.0, "inflation_factor_offset_corrected": None})
+        with self.assertRaisesRegex(ValueError, "not a number"):
+            load_inflation(self.results, self.ledger)
 
-    def test_dod_loader_uses_source_rasters(self) -> None:
-        site = self.root / "veluwe-1m"
-        site.mkdir()
-        (site / "alignment.json").write_text(json.dumps({"cell_m": 1.0, "stable_median_diff_m": 0.0, "stable_nmad_m": 0.1}))
-        transform = from_origin(0, 3, 1, 1)
-        for name, array in (("dtm_late.tif", np.array([[0, 1, 2], [1, 3, 5], [2, 5, 8]], dtype=np.float32)), ("dtm_early.tif", np.zeros((3, 3), dtype=np.float32)), ("ground_count_early.tif", np.ones((3, 3), dtype=np.uint8)), ("ground_count_late.tif", np.ones((3, 3), dtype=np.uint8)), ("diff_raw.tif", np.zeros((3, 3), dtype=np.float32)), ("stable_mask.tif", np.ones((3, 3), dtype=np.uint8)), ("change_class_patches.tif", np.ones((3, 3), dtype=np.uint8))):
-            with rasterio.open(site / name, "w", driver="GTiff", height=3, width=3, count=1, dtype=array.dtype, transform=transform) as destination:
-                destination.write(array, 1)
-        figure, axis = plt.subplots()
-        numbers: dict[str, NumberSource] = {}
-        draw_dod(axis, site, numbers)
-        self.assertEqual(numbers["dod.raster"].source_file, str(site / "change_class_patches.tif"))
-        plt.close(figure)
+    def test_detection_keeps_forest_cells_and_skips_empty_ones(self) -> None:
+        path = self.write(
+            "inject/recovery_summary.json",
+            {
+                "cells": {
+                    "0.10|3|full|forest": {"detection_rate": 0.4, "ci95": [0.25, 0.55], "n_polygons": 40},
+                    "0.10|3|full|open": {"detection_rate": 1.0, "ci95": [1.0, 1.0], "n_polygons": 2},
+                    "0.20|6|thinned|forest": {"detection_rate": None, "ci95": [None, None], "n_polygons": 0},
+                }
+            },
+        )
+        points = load_detection(path, self.ledger)
+        self.assertEqual(len(points), 1)
+        self.assertEqual((points[0].depth_m, points[0].width_m, points[0].rate), (0.1, 3.0, 0.4))
+        self.assertEqual(self.ledger.numbers["detection.0.10|3|full|forest.ci_high"].value, 0.55)
+
+    def test_coverage_pairs_versions_with_baseline(self) -> None:
+        block = {"mae_model_pp": 5.0, "mae_baseline_pp": 2.0}
+        v1 = self.write("coverage/coverage_summary.json", {"results": {p: {g: block for g in ("1m", "2m")} for p in ("P1", "P2")}})
+        v2 = self.write("coverage/coverage_v2_summary.json", {"results": {p: {g: {"mae_model_pp": 1.5, "mae_baseline_pp": 2.0} for g in ("1m", "2m")} for p in ("P1", "P2")}})
+        scores = load_coverage(v1, v2, self.ledger)
+        self.assertEqual(len(scores), 4)
+        self.assertEqual((scores[0].mae_v1, scores[0].mae_v2, scores[0].mae_baseline), (5.0, 1.5, 2.0))
+
+    def test_multiverse_reads_lod_and_outcome(self) -> None:
+        path = self.results / "multiverse_full/multiverse_full.csv"
+        path.parent.mkdir(parents=True)
+        path.write_text("site,lod_confidence_pct,flagged_pct\nveluwe,95,2.2\nveluwe,68,17.6\n")
+        outcomes = load_multiverse(path)
+        self.assertEqual([(o.lod_confidence_pct, o.flagged_pct) for o in outcomes], [(95, 2.2), (68, 17.6)])
 
 
 if __name__ == "__main__":

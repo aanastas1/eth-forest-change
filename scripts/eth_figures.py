@@ -3,219 +3,234 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import TypeAlias
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import rasterio
 
-from scripts.eth_change_dod import hillshade, load_inputs
-
-JsonValue: TypeAlias = dict[str, object] | list[object] | str | int | float | bool | None
+TILES = (
+    ("Veluwe 1", "veluwe-1m"),
+    ("Veluwe 2", "veluwe2-1m"),
+    ("Janowskie 1", "janowskie-2m"),
+    ("Janowskie 2", "janowskie2-2m"),
+)
+DETECTION_STRATUM = "forest"
+FALSIFICATION_PREDICTIONS = ("P1", "P2")
+GRIDS = ("1m", "2m")
+LOD_COLORS = {68: "#d17a22", 95: "#264653"}
 
 
 @dataclass(frozen=True)
 class NumberSource:
-    value: int | float
+    value: float
     source_file: str
-    json_key_path: str
+    key_path: str
 
 
 @dataclass(frozen=True)
-class DetectionCell:
+class TileInflation:
+    label: str
+    naive_pct: float
+    filtered_pct: float
+    inflation: float
+
+
+@dataclass(frozen=True)
+class DetectionPoint:
     depth_m: float
     width_m: float
     density: str
-    stratum: str
-    detection_rate: float
+    rate: float
     ci_low: float
     ci_high: float
     n_polygons: int
-    n_blocks: int
-    key_path: str
 
 
 @dataclass(frozen=True)
-class CoveragePoint:
-    prediction: str
-    cell_m: float
-    observed: float
-    predicted: float
-    key_path: str
-
-
-@dataclass(frozen=True)
-class MultiversePoint:
+class SpecOutcome:
     site: str
-    varied: str
-    value: float
+    lod_confidence_pct: int
     flagged_pct: float
-    key_path: str
 
 
-def read_json(path: Path) -> JsonValue:
-    return json.loads(path.read_text())
+@dataclass(frozen=True)
+class CoverageScore:
+    label: str
+    mae_v1: float
+    mae_v2: float
+    mae_baseline: float
 
 
-def load_detection(path: Path) -> list[DetectionCell]:
-    if not path.is_file():
-        raise FileNotFoundError(f"Required injection recovery summary is missing: {path}")
-    document = read_json(path)
-    if not isinstance(document, dict) or not isinstance(document.get("cells"), list):
-        raise ValueError(f"Invalid detection summary schema: {path}")
-    cells: list[DetectionCell] = []
-    for index, raw in enumerate(document["cells"]):
-        if not isinstance(raw, dict):
-            raise ValueError(f"Invalid detection cell at cells[{index}]")
-        density = raw["density"]
-        stratum = raw["stratum"]
-        if density not in ("full", "thinned") or stratum not in ("forest", "open"):
-            raise ValueError(f"Invalid detection category at cells[{index}]")
-        cells.append(DetectionCell(float(raw["depth_m"]), float(raw["width_m"]), str(density), str(stratum), float(raw["detection_rate"]), float(raw["ci_low"]), float(raw["ci_high"]), int(raw["n_polygons"]), int(raw["n_blocks"]), f"cells[{index}]"))
-    if not cells:
-        raise ValueError(f"Detection summary has no cells: {path}")
-    return cells
+class Ledger:
+    def __init__(self, root: Path) -> None:
+        self.root = root
+        self.numbers: dict[str, NumberSource] = {}
+
+    def add(self, label: str, value: float, path: Path, key_path: str) -> float:
+        self.numbers[label] = NumberSource(value, str(path.relative_to(self.root)), key_path)
+        return value
 
 
-def load_coverage(path: Path) -> list[CoveragePoint]:
-    document = read_json(path)
-    if not isinstance(document, dict) or not isinstance(document.get("results"), dict):
-        raise ValueError(f"Invalid coverage summary schema: {path}")
-    points: list[CoveragePoint] = []
-    results = document["results"]
-    for prediction, prediction_data in results.items():
-        if not isinstance(prediction_data, dict):
-            raise ValueError(f"Invalid coverage prediction: {prediction}")
-        for cell, metrics in prediction_data.items():
-            if not isinstance(metrics, dict):
-                raise ValueError(f"Invalid coverage cell: {prediction}/{cell}")
-            points.append(CoveragePoint(str(prediction), float(metrics["cell_m"]), float(metrics["observed_mean_pct"]), float(metrics["model_mean_pct"]), f"results.{prediction}.{cell}"))
+def read_object(path: Path) -> dict[str, object]:
+    document = json.loads(path.read_text())
+    if not isinstance(document, dict):
+        raise ValueError(f"Expected a JSON object in {path}")
+    return document
+
+
+def number(document: dict[str, object], key: str, path: Path) -> float:
+    value = document[key]
+    if not isinstance(value, (int, float)):
+        raise ValueError(f"{path}: {key} is not a number")
+    return float(value)
+
+
+def load_inflation(results: Path, ledger: Ledger) -> list[TileInflation]:
+    tiles: list[TileInflation] = []
+    for label, folder in TILES:
+        path = results / folder / "dod_summary.json"
+        summary = read_object(path)
+        tiles.append(
+            TileInflation(
+                label,
+                ledger.add(f"inflation.{folder}.naive_pct", number(summary, "naive_offset_corrected_pct", path), path, "naive_offset_corrected_pct"),
+                ledger.add(f"inflation.{folder}.filtered_pct", number(summary, "filtered_flagged_pct", path), path, "filtered_flagged_pct"),
+                ledger.add(f"inflation.{folder}.factor", number(summary, "inflation_factor_offset_corrected", path), path, "inflation_factor_offset_corrected"),
+            )
+        )
+    return tiles
+
+
+def load_detection(path: Path, ledger: Ledger) -> list[DetectionPoint]:
+    cells = read_object(path)["cells"]
+    if not isinstance(cells, dict):
+        raise ValueError(f"{path}: cells must be an object")
+    points: list[DetectionPoint] = []
+    for key, cell in cells.items():
+        depth, width, density, stratum = key.split("|")
+        if stratum != DETECTION_STRATUM or not isinstance(cell, dict) or cell["detection_rate"] is None:
+            continue
+        low, high = cell["ci95"]
+        rate = ledger.add(f"detection.{key}.rate", float(cell["detection_rate"]), path, f"cells.{key}.detection_rate")
+        ledger.add(f"detection.{key}.ci_low", float(low), path, f"cells.{key}.ci95[0]")
+        ledger.add(f"detection.{key}.ci_high", float(high), path, f"cells.{key}.ci95[1]")
+        ledger.add(f"detection.{key}.n_polygons", float(cell["n_polygons"]), path, f"cells.{key}.n_polygons")
+        points.append(DetectionPoint(float(depth), float(width), density, rate, float(low), float(high), int(cell["n_polygons"])))
     if not points:
-        raise ValueError(f"Coverage summary has no result points: {path}")
+        raise ValueError(f"{path}: no {DETECTION_STRATUM} detection cells")
     return points
 
 
-def load_multiverse(path: Path) -> list[MultiversePoint]:
-    points: list[MultiversePoint] = []
-    with path.open(newline="") as stream:
-        for index, row in enumerate(csv.DictReader(stream)):
-            points.append(MultiversePoint(row["site"], row["varied"], float(row["cell_m"]), float(row["flagged_pct"]), f"row[{index}]"))
-    sites = {point.site for point in points}
-    if not points or len(sites) < 2:
-        raise ValueError(f"Multiverse CSV must contain both sites: {path}")
-    return points
+def load_multiverse(path: Path) -> list[SpecOutcome]:
+    with path.open(newline="") as handle:
+        outcomes = [SpecOutcome(row["site"], int(row["lod_confidence_pct"]), float(row["flagged_pct"])) for row in csv.DictReader(handle)]
+    if not outcomes:
+        raise ValueError(f"{path}: no specifications")
+    return outcomes
 
 
-def add_number(numbers: dict[str, NumberSource], label: str, value: int | float, source: Path, key_path: str) -> None:
-    numbers[label] = NumberSource(value, str(source), key_path)
+def load_coverage(v1_path: Path, v2_path: Path, ledger: Ledger) -> list[CoverageScore]:
+    v1 = read_object(v1_path)["results"]
+    v2 = read_object(v2_path)["results"]
+    if not isinstance(v1, dict) or not isinstance(v2, dict):
+        raise ValueError("coverage summaries must contain a results object")
+    scores: list[CoverageScore] = []
+    for prediction in FALSIFICATION_PREDICTIONS:
+        for grid in GRIDS:
+            key = f"results.{prediction}.{grid}"
+            scores.append(
+                CoverageScore(
+                    f"{prediction} {grid}",
+                    ledger.add(f"coverage.v1.{prediction}.{grid}.mae_pp", float(v1[prediction][grid]["mae_model_pp"]), v1_path, f"{key}.mae_model_pp"),
+                    ledger.add(f"coverage.v2.{prediction}.{grid}.mae_pp", float(v2[prediction][grid]["mae_model_pp"]), v2_path, f"{key}.mae_model_pp"),
+                    ledger.add(f"coverage.baseline.{prediction}.{grid}.mae_pp", float(v1[prediction][grid]["mae_baseline_pp"]), v1_path, f"{key}.mae_baseline_pp"),
+                )
+            )
+    return scores
 
 
-def draw_detection(axis: plt.Axes, path: Path, numbers: dict[str, NumberSource]) -> None:
-    cells = load_detection(path)
-    categories = sorted({(cell.density, cell.stratum, cell.width_m) for cell in cells})
-    colors = {"forest": "#2a6f4e", "open": "#d17a22"}
-    for density, stratum, width in categories:
-        subset = sorted((cell for cell in cells if (cell.density, cell.stratum, cell.width_m) == (density, stratum, width)), key=lambda cell: cell.depth_m)
-        x = [cell.depth_m for cell in subset]
-        y = [cell.detection_rate for cell in subset]
-        low = [cell.detection_rate - cell.ci_low for cell in subset]
-        high = [cell.ci_high - cell.detection_rate for cell in subset]
-        axis.errorbar(x, y, yerr=[low, high], marker="o", color=colors[stratum], linestyle="-" if density == "full" else "--", label=f"{stratum}, {density}, {width:g} m")
-        for i, cell in enumerate(subset):
-            stem = f"detection.{density}.{stratum}.{width:g}m.point{i}"
-            for suffix, value, key in (("depth_m", cell.depth_m, "depth_m"), ("rate", cell.detection_rate, "detection_rate"), ("ci_low", cell.ci_low, "ci_low"), ("ci_high", cell.ci_high, "ci_high")):
-                add_number(numbers, f"{stem}.{suffix}", value, path, f"{cell.key_path}.{key}")
-    axis.set(xlabel="Burial depth (m)", ylabel="Detection rate", ylim=(0, 1.04))
-    axis.legend(frameon=False, fontsize=7)
+def draw_inflation(axis: plt.Axes, tiles: list[TileInflation]) -> None:
+    x = np.arange(len(tiles))
+    axis.bar(x - 0.2, [tile.naive_pct for tile in tiles], 0.4, color="#c9c9c9", label="naive 10 cm")
+    axis.bar(x + 0.2, [tile.filtered_pct for tile in tiles], 0.4, color="#264653", label="LoD95 + patch filter")
+    for position, tile in zip(x, tiles):
+        axis.annotate(f"×{tile.inflation:.1f}", (position, tile.naive_pct), textcoords="offset points", xytext=(0, 4), ha="center", fontsize=8)
+    axis.set_xticks(x, [tile.label for tile in tiles], fontsize=8)
+    axis.set(ylabel="Area flagged as change (%)", title="A. Naive thresholds inflate change on every tile")
+    axis.legend(frameon=False, fontsize=8)
 
 
-def draw_coverage(axis: plt.Axes, path: Path, numbers: dict[str, NumberSource]) -> None:
-    points = load_coverage(path)
-    x = np.arange(len(points))
-    axis.plot(x, [point.observed for point in points], "o", label="Observed", color="#264653")
-    axis.plot(x, [point.predicted for point in points], "s", label="Predicted", color="#e76f51")
-    axis.set_xticks(x, [f"{point.prediction}\n{point.cell_m:g} m" for point in points], fontsize=7)
-    axis.set(ylabel="Coverage (%)", ylim=(0, 105))
-    axis.legend(frameon=False)
-    for index, point in enumerate(points):
-        add_number(numbers, f"coverage.{point.prediction}.{point.cell_m:g}m.observed_pct", point.observed, path, f"{point.key_path}.observed_mean_pct")
-        add_number(numbers, f"coverage.{point.prediction}.{point.cell_m:g}m.predicted_pct", point.predicted, path, f"{point.key_path}.model_mean_pct")
+def draw_detection(axis: plt.Axes, points: list[DetectionPoint]) -> None:
+    styles = {"full": "-", "thinned": "--"}
+    colors = {3.0: "#2a6f4e", 6.0: "#7fb069"}
+    for width in sorted({point.width_m for point in points}):
+        for density in ("full", "thinned"):
+            series = sorted((point for point in points if point.width_m == width and point.density == density), key=lambda point: point.depth_m)
+            depths = [100 * point.depth_m for point in series]
+            axis.plot(depths, [point.rate for point in series], styles[density], marker="o", color=colors[width], label=f"{width:g} m, {density}")
+            axis.fill_between(depths, [point.ci_low for point in series], [point.ci_high for point in series], color=colors[width], alpha=0.12)
+    axis.set(xlabel="Injected road depth (cm)", ylabel="Detection rate (forest)", ylim=(0, 1.02), title="B. Synthetic roads under canopy, Veluwe")
+    axis.legend(frameon=False, fontsize=8)
 
 
-def draw_multiverse(axis: plt.Axes, path: Path, numbers: dict[str, NumberSource]) -> None:
-    points = load_multiverse(path)
-    sites = sorted({point.site for point in points})
-    offsets = {site: index * 0.13 for index, site in enumerate(sites)}
-    for site in sites:
-        subset = [point for point in points if point.site == site]
-        for index, point in enumerate(subset):
-            key = f"multiverse.{site}.{point.varied}.row{index}"
-            axis.scatter(index + offsets[site], point.flagged_pct, s=12, label=site if index == 0 else None)
-            add_number(numbers, f"{key}.varied_value", point.value, path, f"{point.key_path}.cell_m")
-            add_number(numbers, f"{key}.flagged_pct", point.flagged_pct, path, f"{point.key_path}.flagged_pct")
-    axis.set(xlabel="Specification rows (grouped by varied decision)", ylabel="Flagged area (%)")
-    axis.legend(frameon=False)
+def draw_multiverse(axis: plt.Axes, outcomes: list[SpecOutcome]) -> None:
+    for offset, site in enumerate(sorted({outcome.site for outcome in outcomes})):
+        marker = "o" if offset == 0 else "^"
+        ordered = sorted((outcome for outcome in outcomes if outcome.site == site), key=lambda outcome: outcome.flagged_pct)
+        ranks = np.linspace(0, 1, len(ordered))
+        axis.scatter(ranks, [outcome.flagged_pct for outcome in ordered], s=9, marker=marker, c=[LOD_COLORS[outcome.lod_confidence_pct] for outcome in ordered])
+        axis.scatter([], [], marker=marker, facecolors="none", edgecolors="#555555", s=16, label=site)
+    for confidence, color in LOD_COLORS.items():
+        axis.scatter([], [], marker="s", color=color, s=16, label=f"LoD {confidence}%")
+    axis.set(xlabel="Specification rank (sorted)", ylabel="Area flagged as change (%)", title="C. 162 defensible analyses per site")
+    axis.legend(frameon=False, fontsize=8)
 
 
-def draw_dod(axis: plt.Axes, site_dir: Path, numbers: dict[str, NumberSource]) -> None:
-    dtm_path = site_dir / "dtm_late.tif"
-    patches_path = site_dir / "change_class_patches.tif"
-    if not dtm_path.is_file() or not patches_path.is_file():
-        raise FileNotFoundError(f"DoD panel requires both source rasters: {dtm_path} and {patches_path}")
-    inputs = load_inputs(site_dir)
-    with rasterio.open(patches_path) as source:
-        patches = source.read(1)
-        if patches.shape != inputs.dtm_late.shape or source.transform != inputs.grid.transform or source.crs != inputs.grid.crs:
-            raise ValueError(f"Patch classes do not align with DTM grid: {patches_path}")
-    axis.imshow(hillshade(inputs.dtm_late, inputs.grid.cell_m), cmap="gray", vmin=0.0, vmax=1.0)
-    axis.imshow(np.ma.masked_where(patches != 2, np.ones(patches.shape)), cmap="Blues", vmin=0, vmax=1, alpha=0.8)
-    axis.imshow(np.ma.masked_where(patches != 3, np.ones(patches.shape)), cmap="Reds", vmin=0, vmax=1, alpha=0.8)
-    axis.set_axis_off()
-    numbers["dod.raster"] = NumberSource(1, str(patches_path), "band[1] pixel values {0,1,2,3}; class 2=lowering, 3=raising")
-    numbers["dod.cell_size_m"] = NumberSource(inputs.grid.cell_m, str(site_dir / "alignment.json"), "cell_m")
+def draw_coverage(axis: plt.Axes, scores: list[CoverageScore]) -> None:
+    x = np.arange(len(scores))
+    axis.bar(x - 0.27, [score.mae_v1 for score in scores], 0.27, color="#e76f51", label="model v1")
+    axis.bar(x, [score.mae_v2 for score in scores], 0.27, color="#f4a261", label="model v2")
+    axis.bar(x + 0.27, [score.mae_baseline for score in scores], 0.27, color="#8d99ae", label="baseline")
+    axis.axhline(10, color="black", linewidth=0.8, linestyle=":")
+    axis.set_xticks(x, [score.label for score in scores], fontsize=8)
+    axis.set(ylabel="MAE of block coverage (pp)", title="D. Pre-registered coverage model: both versions rejected")
+    axis.legend(frameon=False, fontsize=8)
 
 
 def run(root: Path) -> tuple[Path, Path]:
     results = root / "data/results"
-    detection_path = results / "inject/recovery_summary.json"
-    coverage_path = results / "coverage/coverage_summary.json"
-    multiverse_path = results / "multiverse/multiverse.csv"
-    site_dir = results / "veluwe-1m"
-    numbers: dict[str, NumberSource] = {}
-    figure, axes = plt.subplots(2, 2, figsize=(12, 9), constrained_layout=True)
-    try:
-        draw_detection(axes[0, 0], detection_path, numbers)
-        axes[0, 0].set_title("(a) Injection detection")
-        draw_coverage(axes[0, 1], coverage_path, numbers)
-        axes[0, 1].set_title("(b) Coverage: observed vs predicted")
-        draw_multiverse(axes[1, 0], multiverse_path, numbers)
-        axes[1, 0].set_title("(c) Multiverse specification curve")
-        draw_dod(axes[1, 1], site_dir, numbers)
-        axes[1, 1].set_title("(d) Veluwe DoD map")
-        output = results / "synthesis"
-        output.mkdir(parents=True, exist_ok=True)
-        image_path = output / "synthesis.png"
-        findings_path = output / "FINDINGS_numbers.json"
-        figure.savefig(image_path, dpi=200)
-        findings = {key: {"value": item.value, "source_file": item.source_file, "json_key_path": item.json_key_path} for key, item in numbers.items()}
-        findings_path.write_text(json.dumps(findings, indent=2) + "\n")
-    finally:
-        plt.close(figure)
-    return image_path, findings_path
+    ledger = Ledger(root)
+    tiles = load_inflation(results, ledger)
+    detection = load_detection(results / "inject/recovery_summary.json", ledger)
+    multiverse = load_multiverse(results / "multiverse_full/multiverse_full.csv")
+    coverage = load_coverage(results / "coverage/coverage_summary.json", results / "coverage/coverage_v2_summary.json", ledger)
+    figure, axes = plt.subplots(2, 2, figsize=(13, 9.5))
+    draw_inflation(axes[0, 0], tiles)
+    draw_detection(axes[0, 1], detection)
+    draw_multiverse(axes[1, 0], multiverse)
+    draw_coverage(axes[1, 1], coverage)
+    figure.tight_layout()
+    output = results / "synthesis"
+    output.mkdir(parents=True, exist_ok=True)
+    image = output / "synthesis.png"
+    figure.savefig(image, dpi=200)
+    plt.close(figure)
+    numbers = output / "FINDINGS_numbers.json"
+    numbers.write_text(json.dumps({label: asdict(source) for label, source in sorted(ledger.numbers.items())}, indent=2))
+    return image, numbers
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    args = parser.parse_args()
-    image_path, findings_path = run(args.root)
-    print(f"Wrote {image_path}")
-    print(f"Wrote {findings_path}")
+    parser = argparse.ArgumentParser(description="Run with `python -m scripts.eth_figures` from the checkout root.")
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    arguments = parser.parse_args()
+    image, numbers = run(arguments.root.resolve())
+    print(image)
+    print(numbers)
 
 
 if __name__ == "__main__":

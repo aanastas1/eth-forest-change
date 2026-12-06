@@ -1,0 +1,522 @@
+{
+  "coverage.baseline.P1.1m.mae_pp": {
+    "value": 5.164,
+    "source_file": "data/results/coverage/coverage_summary.json",
+    "key_path": "results.P1.1m.mae_baseline_pp"
+  },
+  "coverage.baseline.P1.2m.mae_pp": {
+    "value": 1.743,
+    "source_file": "data/results/coverage/coverage_summary.json",
+    "key_path": "results.P1.2m.mae_baseline_pp"
+  },
+  "coverage.baseline.P2.1m.mae_pp": {
+    "value": 31.908,
+    "source_file": "data/results/coverage/coverage_summary.json",
+    "key_path": "results.P2.1m.mae_baseline_pp"
+  },
+  "coverage.baseline.P2.2m.mae_pp": {
+    "value": 34.965,
+    "source_file": "data/results/coverage/coverage_summary.json",
+    "key_path": "results.P2.2m.mae_baseline_pp"
+  },
+  "coverage.v1.P1.1m.mae_pp": {
+    "value": 15.034,
+    "source_file": "data/results/coverage/coverage_summary.json",
+    "key_path": "results.P1.1m.mae_model_pp"
+  },
+  "coverage.v1.P1.2m.mae_pp": {
+    "value": 5.089,
+    "source_file": "data/results/coverage/coverage_summary.json",
+    "key_path": "results.P1.2m.mae_model_pp"
+  },
+  "coverage.v1.P2.1m.mae_pp": {
+    "value": 25.216,
+    "source_file": "data/results/coverage/coverage_summary.json",
+    "key_path": "results.P2.1m.mae_model_pp"
+  },
+  "coverage.v1.P2.2m.mae_pp": {
+    "value": 8.768,
+    "source_file": "data/results/coverage/coverage_summary.json",
+    "key_path": "results.P2.2m.mae_model_pp"
+  },
+  "coverage.v2.P1.1m.mae_pp": {
+    "value": 5.151,
+    "source_file": "data/results/coverage/coverage_v2_summary.json",
+    "key_path": "results.P1.1m.mae_model_pp"
+  },
+  "coverage.v2.P1.2m.mae_pp": {
+    "value": 2.161,
+    "source_file": "data/results/coverage/coverage_v2_summary.json",
+    "key_path": "results.P1.2m.mae_model_pp"
+  },
+  "coverage.v2.P2.1m.mae_pp": {
+    "value": 6.276,
+    "source_file": "data/results/coverage/coverage_v2_summary.json",
+    "key_path": "results.P2.1m.mae_model_pp"
+  },
+  "coverage.v2.P2.2m.mae_pp": {
+    "value": 3.028,
+    "source_file": "data/results/coverage/coverage_v2_summary.json",
+    "key_path": "results.P2.2m.mae_model_pp"
+  },
+  "detection.0.00|3|full|forest.ci_high": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|3|full|forest.ci95[1]"
+  },
+  "detection.0.00|3|full|forest.ci_low": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|3|full|forest.ci95[0]"
+  },
+  "detection.0.00|3|full|forest.n_polygons": {
+    "value": 42.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|3|full|forest.n_polygons"
+  },
+  "detection.0.00|3|full|forest.rate": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|3|full|forest.detection_rate"
+  },
+  "detection.0.00|3|thinned|forest.ci_high": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|3|thinned|forest.ci95[1]"
+  },
+  "detection.0.00|3|thinned|forest.ci_low": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|3|thinned|forest.ci95[0]"
+  },
+  "detection.0.00|3|thinned|forest.n_polygons": {
+    "value": 42.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|3|thinned|forest.n_polygons"
+  },
+  "detection.0.00|3|thinned|forest.rate": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|3|thinned|forest.detection_rate"
+  },
+  "detection.0.00|6|full|forest.ci_high": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|6|full|forest.ci95[1]"
+  },
+  "detection.0.00|6|full|forest.ci_low": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|6|full|forest.ci95[0]"
+  },
+  "detection.0.00|6|full|forest.n_polygons": {
+    "value": 35.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|6|full|forest.n_polygons"
+  },
+  "detection.0.00|6|full|forest.rate": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|6|full|forest.detection_rate"
+  },
+  "detection.0.00|6|thinned|forest.ci_high": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|6|thinned|forest.ci95[1]"
+  },
+  "detection.0.00|6|thinned|forest.ci_low": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|6|thinned|forest.ci95[0]"
+  },
+  "detection.0.00|6|thinned|forest.n_polygons": {
+    "value": 35.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|6|thinned|forest.n_polygons"
+  },
+  "detection.0.00|6|thinned|forest.rate": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.00|6|thinned|forest.detection_rate"
+  },
+  "detection.0.05|3|full|forest.ci_high": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|3|full|forest.ci95[1]"
+  },
+  "detection.0.05|3|full|forest.ci_low": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|3|full|forest.ci95[0]"
+  },
+  "detection.0.05|3|full|forest.n_polygons": {
+    "value": 42.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|3|full|forest.n_polygons"
+  },
+  "detection.0.05|3|full|forest.rate": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|3|full|forest.detection_rate"
+  },
+  "detection.0.05|3|thinned|forest.ci_high": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|3|thinned|forest.ci95[1]"
+  },
+  "detection.0.05|3|thinned|forest.ci_low": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|3|thinned|forest.ci95[0]"
+  },
+  "detection.0.05|3|thinned|forest.n_polygons": {
+    "value": 42.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|3|thinned|forest.n_polygons"
+  },
+  "detection.0.05|3|thinned|forest.rate": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|3|thinned|forest.detection_rate"
+  },
+  "detection.0.05|6|full|forest.ci_high": {
+    "value": 0.08333333333333333,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|6|full|forest.ci95[1]"
+  },
+  "detection.0.05|6|full|forest.ci_low": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|6|full|forest.ci95[0]"
+  },
+  "detection.0.05|6|full|forest.n_polygons": {
+    "value": 36.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|6|full|forest.n_polygons"
+  },
+  "detection.0.05|6|full|forest.rate": {
+    "value": 0.027777777777777776,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|6|full|forest.detection_rate"
+  },
+  "detection.0.05|6|thinned|forest.ci_high": {
+    "value": 0.08333333333333333,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|6|thinned|forest.ci95[1]"
+  },
+  "detection.0.05|6|thinned|forest.ci_low": {
+    "value": 0.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|6|thinned|forest.ci95[0]"
+  },
+  "detection.0.05|6|thinned|forest.n_polygons": {
+    "value": 36.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|6|thinned|forest.n_polygons"
+  },
+  "detection.0.05|6|thinned|forest.rate": {
+    "value": 0.027777777777777776,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.05|6|thinned|forest.detection_rate"
+  },
+  "detection.0.10|3|full|forest.ci_high": {
+    "value": 0.5476785714285711,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|3|full|forest.ci95[1]"
+  },
+  "detection.0.10|3|full|forest.ci_low": {
+    "value": 0.2564102564102564,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|3|full|forest.ci95[0]"
+  },
+  "detection.0.10|3|full|forest.n_polygons": {
+    "value": 40.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|3|full|forest.n_polygons"
+  },
+  "detection.0.10|3|full|forest.rate": {
+    "value": 0.4,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|3|full|forest.detection_rate"
+  },
+  "detection.0.10|3|thinned|forest.ci_high": {
+    "value": 0.425,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|3|thinned|forest.ci95[1]"
+  },
+  "detection.0.10|3|thinned|forest.ci_low": {
+    "value": 0.14634146341463414,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|3|thinned|forest.ci95[0]"
+  },
+  "detection.0.10|3|thinned|forest.n_polygons": {
+    "value": 40.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|3|thinned|forest.n_polygons"
+  },
+  "detection.0.10|3|thinned|forest.rate": {
+    "value": 0.275,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|3|thinned|forest.detection_rate"
+  },
+  "detection.0.10|6|full|forest.ci_high": {
+    "value": 0.675,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|6|full|forest.ci95[1]"
+  },
+  "detection.0.10|6|full|forest.ci_low": {
+    "value": 0.358974358974359,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|6|full|forest.ci95[0]"
+  },
+  "detection.0.10|6|full|forest.n_polygons": {
+    "value": 39.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|6|full|forest.n_polygons"
+  },
+  "detection.0.10|6|full|forest.rate": {
+    "value": 0.5128205128205128,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|6|full|forest.detection_rate"
+  },
+  "detection.0.10|6|thinned|forest.ci_high": {
+    "value": 0.5476190476190477,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|6|thinned|forest.ci95[1]"
+  },
+  "detection.0.10|6|thinned|forest.ci_low": {
+    "value": 0.23076923076923078,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|6|thinned|forest.ci95[0]"
+  },
+  "detection.0.10|6|thinned|forest.n_polygons": {
+    "value": 39.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|6|thinned|forest.n_polygons"
+  },
+  "detection.0.10|6|thinned|forest.rate": {
+    "value": 0.38461538461538464,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.10|6|thinned|forest.detection_rate"
+  },
+  "detection.0.20|3|full|forest.ci_high": {
+    "value": 0.925,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|3|full|forest.ci95[1]"
+  },
+  "detection.0.20|3|full|forest.ci_low": {
+    "value": 0.7,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|3|full|forest.ci95[0]"
+  },
+  "detection.0.20|3|full|forest.n_polygons": {
+    "value": 40.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|3|full|forest.n_polygons"
+  },
+  "detection.0.20|3|full|forest.rate": {
+    "value": 0.825,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|3|full|forest.detection_rate"
+  },
+  "detection.0.20|3|thinned|forest.ci_high": {
+    "value": 0.75,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|3|thinned|forest.ci95[1]"
+  },
+  "detection.0.20|3|thinned|forest.ci_low": {
+    "value": 0.45,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|3|thinned|forest.ci95[0]"
+  },
+  "detection.0.20|3|thinned|forest.n_polygons": {
+    "value": 40.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|3|thinned|forest.n_polygons"
+  },
+  "detection.0.20|3|thinned|forest.rate": {
+    "value": 0.6,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|3|thinned|forest.detection_rate"
+  },
+  "detection.0.20|6|full|forest.ci_high": {
+    "value": 1.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|6|full|forest.ci95[1]"
+  },
+  "detection.0.20|6|full|forest.ci_low": {
+    "value": 0.8408165961945032,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|6|full|forest.ci95[0]"
+  },
+  "detection.0.20|6|full|forest.n_polygons": {
+    "value": 43.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|6|full|forest.n_polygons"
+  },
+  "detection.0.20|6|full|forest.rate": {
+    "value": 0.9302325581395349,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|6|full|forest.detection_rate"
+  },
+  "detection.0.20|6|thinned|forest.ci_high": {
+    "value": 0.8372093023255814,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|6|thinned|forest.ci95[1]"
+  },
+  "detection.0.20|6|thinned|forest.ci_low": {
+    "value": 0.5555555555555556,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|6|thinned|forest.ci95[0]"
+  },
+  "detection.0.20|6|thinned|forest.n_polygons": {
+    "value": 43.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|6|thinned|forest.n_polygons"
+  },
+  "detection.0.20|6|thinned|forest.rate": {
+    "value": 0.6976744186046512,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.20|6|thinned|forest.detection_rate"
+  },
+  "detection.0.40|3|full|forest.ci_high": {
+    "value": 1.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|3|full|forest.ci95[1]"
+  },
+  "detection.0.40|3|full|forest.ci_low": {
+    "value": 0.8717948717948718,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|3|full|forest.ci95[0]"
+  },
+  "detection.0.40|3|full|forest.n_polygons": {
+    "value": 40.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|3|full|forest.n_polygons"
+  },
+  "detection.0.40|3|full|forest.rate": {
+    "value": 0.95,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|3|full|forest.detection_rate"
+  },
+  "detection.0.40|3|thinned|forest.ci_high": {
+    "value": 0.9024390243902439,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|3|thinned|forest.ci95[1]"
+  },
+  "detection.0.40|3|thinned|forest.ci_low": {
+    "value": 0.6827286585365854,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|3|thinned|forest.ci95[0]"
+  },
+  "detection.0.40|3|thinned|forest.n_polygons": {
+    "value": 40.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|3|thinned|forest.n_polygons"
+  },
+  "detection.0.40|3|thinned|forest.rate": {
+    "value": 0.8,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|3|thinned|forest.detection_rate"
+  },
+  "detection.0.40|6|full|forest.ci_high": {
+    "value": 1.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|6|full|forest.ci95[1]"
+  },
+  "detection.0.40|6|full|forest.ci_low": {
+    "value": 1.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|6|full|forest.ci95[0]"
+  },
+  "detection.0.40|6|full|forest.n_polygons": {
+    "value": 39.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|6|full|forest.n_polygons"
+  },
+  "detection.0.40|6|full|forest.rate": {
+    "value": 1.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|6|full|forest.detection_rate"
+  },
+  "detection.0.40|6|thinned|forest.ci_high": {
+    "value": 0.975,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|6|thinned|forest.ci95[1]"
+  },
+  "detection.0.40|6|thinned|forest.ci_low": {
+    "value": 0.7948717948717948,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|6|thinned|forest.ci95[0]"
+  },
+  "detection.0.40|6|thinned|forest.n_polygons": {
+    "value": 39.0,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|6|thinned|forest.n_polygons"
+  },
+  "detection.0.40|6|thinned|forest.rate": {
+    "value": 0.8974358974358975,
+    "source_file": "data/results/inject/recovery_summary.json",
+    "key_path": "cells.0.40|6|thinned|forest.detection_rate"
+  },
+  "inflation.janowskie-2m.factor": {
+    "value": 4.092686935086278,
+    "source_file": "data/results/janowskie-2m/dod_summary.json",
+    "key_path": "inflation_factor_offset_corrected"
+  },
+  "inflation.janowskie-2m.filtered_pct": {
+    "value": 3.9707916786301585,
+    "source_file": "data/results/janowskie-2m/dod_summary.json",
+    "key_path": "filtered_flagged_pct"
+  },
+  "inflation.janowskie-2m.naive_pct": {
+    "value": 16.25120722507896,
+    "source_file": "data/results/janowskie-2m/dod_summary.json",
+    "key_path": "naive_offset_corrected_pct"
+  },
+  "inflation.janowskie2-2m.factor": {
+    "value": 4.778982618402169,
+    "source_file": "data/results/janowskie2-2m/dod_summary.json",
+    "key_path": "inflation_factor_offset_corrected"
+  },
+  "inflation.janowskie2-2m.filtered_pct": {
+    "value": 3.1633852408985206,
+    "source_file": "data/results/janowskie2-2m/dod_summary.json",
+    "key_path": "filtered_flagged_pct"
+  },
+  "inflation.janowskie2-2m.naive_pct": {
+    "value": 15.117763081563986,
+    "source_file": "data/results/janowskie2-2m/dod_summary.json",
+    "key_path": "naive_offset_corrected_pct"
+  },
+  "inflation.veluwe-1m.factor": {
+    "value": 2.98150438829004,
+    "source_file": "data/results/veluwe-1m/dod_summary.json",
+    "key_path": "inflation_factor_offset_corrected"
+  },
+  "inflation.veluwe-1m.filtered_pct": {
+    "value": 2.220742628264663,
+    "source_file": "data/results/veluwe-1m/dod_summary.json",
+    "key_path": "filtered_flagged_pct"
+  },
+  "inflation.veluwe-1m.naive_pct": {
+    "value": 6.621153891433849,
+    "source_file": "data/results/veluwe-1m/dod_summary.json",
+    "key_path": "naive_offset_corrected_pct"
+  },
+  "inflation.veluwe2-1m.factor": {
+    "value": 1.6846926545288512,
+    "source_file": "data/results/veluwe2-1m/dod_summary.json",
+    "key_path": "inflation_factor_offset_corrected"
+  },
+  "inflation.veluwe2-1m.filtered_pct": {
+    "value": 4.15070560336965,
+    "source_file": "data/results/veluwe2-1m/dod_summary.json",
+    "key_path": "filtered_flagged_pct"
+  },
+  "inflation.veluwe2-1m.naive_pct": {
+    "value": 6.992663241108592,
+    "source_file": "data/results/veluwe2-1m/dod_summary.json",
+    "key_path": "naive_offset_corrected_pct"
+  }
+}
