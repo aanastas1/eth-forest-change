@@ -4,6 +4,7 @@ import argparse
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Callable, TypeAlias
 
 import laspy
 import numpy as np
@@ -48,16 +49,29 @@ def common_grid(paths: list[Path], cell: float) -> Grid:
     return Grid(float(x0), float(y1), cell, int(round((x1 - x0) / cell)), int(round((y1 - y0) / cell)))
 
 
-def ground_raster(path: Path, grid: Grid) -> GroundRaster:
+PointTransform: TypeAlias = Callable[
+    [np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray],
+    tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray],
+]
+
+
+def ground_raster(path: Path, grid: Grid, point_transform: PointTransform | None = None) -> GroundRaster:
     size = grid.rows * grid.cols
     z_sum = np.zeros(size, dtype=np.float64)
     count = np.zeros(size, dtype=np.int64)
     with laspy.open(path) as reader:
         for chunk in reader.chunk_iterator(CHUNK_POINTS):
-            ground = np.asarray(chunk.classification) == GROUND_CLASS
-            x = np.asarray(chunk.x)[ground]
-            y = np.asarray(chunk.y)[ground]
-            z = np.asarray(chunk.z)[ground]
+            x_all, y_all, z_all = np.asarray(chunk.x), np.asarray(chunk.y), np.asarray(chunk.z)
+            classification = np.asarray(chunk.classification)
+            if point_transform is not None:
+                x_all, y_all, z_all, classification, keep = point_transform(
+                    x_all, y_all, z_all, classification, np.asarray(chunk.gps_time), np.asarray(chunk.point_source_id)
+                )
+                x_all, y_all, z_all, classification = x_all[keep], y_all[keep], z_all[keep], classification[keep]
+            ground = classification == GROUND_CLASS
+            x = x_all[ground]
+            y = y_all[ground]
+            z = z_all[ground]
             col = np.floor((x - grid.x0) / grid.cell).astype(np.int64)
             row = np.floor((grid.y1 - y) / grid.cell).astype(np.int64)
             inside = (col >= 0) & (col < grid.cols) & (row >= 0) & (row < grid.rows)
