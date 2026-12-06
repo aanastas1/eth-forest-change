@@ -1,91 +1,116 @@
 # What I found
 
-**Question.** When two airborne LiDAR surveys of a forest disagree about the ground, how much of that disagreement is real terrain change? How much comes from the surveys themselves: season, vertical datum, point density, and the analyst's choices?
+**Question.** When two airborne LiDAR surveys of a forest disagree about the ground, how much of the disagreement is real terrain change, and how much comes from the surveys themselves (season, vertical datum, point density) and from the analyst's choices?
 
-**Data.**
+**Data.** Four tiles of open government data, each about 1 km²:
 
-| Site | Surveys | Datum | Grid | Note |
+| Site | Tiles | Surveys | Datum | Grid |
 |---|---|---|---|---|
-| Veluwe, NL | AHN3, Jan 2018 → AHN6, Feb 2025 | same | 1 m | both winter, control site |
-| Lasy Janowskie, PL | Nov 2013, leaf-off → Jun 2025, leaf-on | different (KRON86 → EVRF2007) | 2 m | |
+| Veluwe, NL | 177000_454000 and the neighbour 178000_454000 | AHN3 (Jan 2018) → AHN6 (Feb 2025), both winter | same | 1 m |
+| Lasy Janowskie, PL | sheet M-34-57-B-b-1-4-2 and the neighbour 1-4-4 | Nov 2013, leaf-off → Jun 2025, leaf-on | KRON86 → EVRF2007 | 2 m |
 
-Each site is one 1 km² tile of open government data.
+Every number below points to the file it comes from. `data/results/synthesis/FINDINGS_numbers.json` lists the value, source file and JSON key for every number in the figure.
 
-Every number below links to the file it comes from. Pre-registered tests are marked as such.
+![Synthesis figure](data/results/synthesis/synthesis.png)
 
 ---
 
-## 1. A naive comparison sees 3–4 times more "change" than the data can support
+## 1. A naive threshold flags 1.7–4.8× more change than the data support (figure A)
 
-I subtract the stable-ground offset first. A cell counts as changed only if its difference exceeds a per-cell 95% level of detection (LoD95). LoD95 is built from point counts and slope, and isolated patches under 20 m² are removed.
+The method subtracts the stable-ground offset first. A cell counts as changed only if its difference exceeds a per-cell 95% level of detection (LoD95), built from point counts and slope. Isolated patches under 20 m² are removed.
+
+| | Veluwe 1 | Veluwe 2 | Janowskie 1 | Janowskie 2 |
+|---|---|---|---|---|
+| Naive 10 cm threshold, offset-corrected | 6.62% | 6.99% | 16.25% | 15.12% |
+| LoD95 + patch filter | 2.22% | 4.15% | 3.97% | 3.16% |
+| **Inflation** | **×2.98** | **×1.68** | **×4.09** | **×4.78** |
+
+**Replication.** The direction holds on all four tiles. The size depends on the tile, so it is a range, not a constant. Without the datum correction, the naive threshold flags 96.6% of Janowskie 1 as changed.
+
+Sources: `data/results/{veluwe-1m,veluwe2-1m,janowskie-2m,janowskie2-2m}/dod_summary.json` and `data/results/replication/RESULTS.md`.
+
+## 2. Below 10 cm, roads under canopy are mostly invisible (figure B)
+
+I injected 3 m and 6 m wide synthetic road depressions into the real 2025 Veluwe survey, then re-ran the whole pipeline: DTM, offset, LoD and patch filter. I used four independent layouts with at least 35 forest polygons per cell. Intervals are 95% block-bootstrap CIs.
+
+Forest detection rate, 3 m wide road:
+
+| Depth | Full density | Thinned to 4 ground pts/m² |
+|---|---|---|
+| 5 cm | 0% | 0% |
+| 10 cm | 40% (26–55) | 27.5% (15–43) |
+| 20 cm | 82.5% (70–93) | 60% (45–75) |
+| 40 cm | 95% (87–100) | 80% (68–90) |
+
+A 6 m wide road is detected slightly more often: 51% at 10 cm and 93% at 20 cm at full density. No false positives appeared at 0 cm. The open stratum had at most 5 polygons per cell, so it is flagged as underpowered.
+
+Source: `data/results/inject/recovery_summary.json`.
+
+## 3. The analyst's confidence level matters more than any other choice (figure C)
+
+I ran all 162 combinations of five defensible decisions per site:
+
+- cell size;
+- stable-slope limit;
+- minimum ground points;
+- LoD confidence;
+- patch filter.
 
 | | Veluwe | Janowskie |
 |---|---|---|
-| Area flagged by a naive 10 cm threshold (offset-corrected) | 6.62% | 16.25% |
-| Area flagged with LoD95 and the patch filter | **2.22%** | **3.97%** |
-| Inflation of the naive method | **×2.98** | **×4.09** |
-| Median LoD95 | 8.45 cm | 13.88 cm |
+| Area flagged, 5th–95th percentile of the 162 analyses | 1.5–29.7% | 2.2–27.8% |
+| Baseline analysis | 2.22% (rank 17 of 162) | 3.97% (rank 35 of 162) |
+| Mean result at LoD 68% | 24.0% | 20.2% |
+| Mean result at LoD 95% | 4.6% | 5.0% |
 
-Without the datum correction, the naive threshold flags **96.6%** of Janowskie as changed.
+Main effects alone explain R² = 0.94 (Veluwe) and 0.86 (Janowskie) of the variation in the result. Adding pairwise interactions raises it to 0.99 and 0.98. The strongest interaction on both sites is cell size × patch filter. The stable-ground rules move the result by less than 1 pp.
 
-Source: `data/results/veluwe-1m/dod_summary.json`, `data/results/janowskie-2m/dod_summary.json`.
+Sources: `data/results/multiverse_full/multiverse_full_summary.json` and `data/results/multiverse/` (one-at-a-time version).
 
-## 2. Season matters more than point density, and part of the offset is still unexplained
+## 4. An unexplained 6–10 cm remains after the official datum correction
 
-**Ground coverage.** The share of 1 m cells with at least one ground point:
+At Janowskie, the offset between surveys is +25.7 cm on sheet 1 and +22.9 cm on sheet 2. The official GUGiK KRON86 → EVRF2007 difference explains 16.22–16.24 cm of it. What remains:
 
-| Site | Earlier survey | Later survey |
+- **sheet 1:** +9.5 cm (95% CI 8.9–10.1);
+- **sheet 2:** +6.6 cm (95% CI 6.0–7.2).
+
+The sign replicates; the size does not.
+
+My hypothesis was that leaf-on vegetation gets mis-classified as ground. It explains almost nothing: Spearman ρ between the remainder and low-vegetation share is +0.06 on sheet 1 and −0.12 on sheet 2. **The cause is open.** A model that predicts the remainder from point-cloud features is still being computed; the result here is **pending**.
+
+For comparison, both Veluwe tiles (same datum) show −3.9 and −1.5 cm.
+
+Sources: `data/results/bias/` and `data/results/bias-tile2/`.
+
+## 5. A pre-registered model failed twice (figure D)
+
+I predicted the ground coverage of 100 m blocks from pulse density with a Poisson model, 1 − exp(−ρ·g·A). The rejection rule was frozen before each test: MAE > 10 pp, or not better than a proportional baseline, in any of four combinations.
+
+| Version | How g is defined | Result |
 |---|---|---|
-| Janowskie | 2013, leaf-off: **60.2%** | 2025, leaf-on: **53.3%** |
-| Veluwe (both winter) | 90.0% | 92.0% |
+| v1 | share of first returns on ground | **rejected** in 3 of 4 combinations |
+| v2 | share of pulses with any ground return (pre-registered after v1 failed) | **rejected**: on Veluwe at 2 m it beats the baseline nowhere (2.16 vs 1.74 pp) and only ties it at 1 m (5.15 vs 5.16 pp) |
 
-The 2025 Janowskie survey has about 3× more points than 2013 but covers the ground worse, because it was flown with leaves on. Source: `data/results/README.md` (steps 1 and 1b).
+v2 cuts the error 3–4× compared with v1 (P2 at 1 m: 25.2 → 6.3 pp). It still does not beat the simple baseline on P1. Pulse clustering is strong (dispersion index 3.5–20), which a Poisson model does not capture.
 
-**Offset between surveys at Janowskie: +25.7 cm** (NMAD 6.4 cm). It splits into two parts:
+Sources: `data/results/coverage/RESULTS.md` and `data/results/coverage/RESULTS_v2.md`.
 
-- **+16.22 cm** is the official GUGiK difference between the KRON86 and EVRF2007 datums at this location.
-- **+9.5 cm** remains (95% block-bootstrap CI 8.9–10.1 cm) and is not explained.
+## What did not replicate
 
-My hypothesis was that leaf-on vegetation is mis-classified as ground. Low vegetation explains almost none of the remainder (Spearman ρ = 0.056). The remainder is also nearly constant across the tile (tilt ≤ 1.4 cm/km), so a geoid-model or processing difference is just as likely. **The cause is open.**
-
-Veluwe shows −3.9 cm (NMAD 4.1 cm) between surveys in the same datum.
-
-Source: `data/results/janowskie-2m/alignment.json`, `data/results/bias/bias_summary.json`.
-
-## 3. The analyst's confidence level changes the answer more than anything else
-
-I varied one decision at a time around the baseline (`data/results/multiverse/`):
-
-| Decision | Effect on flagged area |
-|---|---|
-| LoD confidence, 68% vs 95% | Veluwe 17.61% vs 2.22%; Janowskie 18.14% vs 3.97% (≈15 pp) |
-| Patch filter size | 3.6–7.0 pp |
-| Cell size | 3.7–4.5 pp |
-| Stable-ground rules | < 1 pp |
-
-A reported "percent of forest floor disturbed" is therefore mostly a statement about the threshold unless the threshold is reported with it.
-
-## 4. A pre-registered model that failed
-
-**Model.** I predicted ground coverage from pulse density with a Poisson model, 1 − exp(−ρ·g·A). The rejection rule was written down before testing (`data/results/coverage/PREREGISTRATION.md`).
-
-**v1 result: rejected.** Three of the four test combinations fail. For example, Veluwe P1 at 1 m has MAE 15.0 pp against 5.2 pp for the baseline. The likely cause is that g counted only first returns. Source: `data/results/coverage/RESULTS.md`.
-
-**v2: corrected ground share.** The new definition of g is the share of pulses with *any* ground return. It was pre-registered as a new hypothesis, frozen by SHA-256, before running. **Result: pending.**
-
-## 5. Detection limits measured with synthetic roads
-
-I injected synthetic road depressions (5–40 cm deep, 3 or 6 m wide) into the real 2025 Veluwe survey and re-ran the whole pipeline. This tests whether each road is recovered, at full density and at a thinned density of ~3.5 ground pts/m². **Result: pending.** The first run failed inspection, and corrected results will replace this line.
+On Janowskie sheet 1, the leaf-on 2025 survey covers less ground than the 2013 survey (53.3% vs 60.2% of 1 m cells). On sheet 2 it covers more (61.6% vs 59.3%). An earlier draft of this page called this a season effect; that claim was withdrawn after replication.
 
 ---
 
 ## Limits
 
-- The study covers two tiles of 1 km² each, so these are case studies, not a population estimate.
-- The level of detection assumes 10 cm horizontal uncertainty. This value is not measured.
-- Block-bootstrap intervals assume that 100 m blocks are independent.
-- I did not find prior work with injection–recovery on a real ALS epoch pair, or with a multiverse analysis of DoD decisions. I searched the web and Crossref, but not Scopus or WoS, so precedents may exist (`docs/LITERATURE_check_2026-12-06.md`).
+- **Sample size.** Four tiles of about 1 km² in two regions are case studies, not a population estimate.
+- **Assumed uncertainty.** LoD assumes 10 cm of horizontal uncertainty; this is not measured.
+- **Bootstrap.** Intervals assume that 100 m blocks are independent.
+- **Novelty.** I found no prior work on injection–recovery with a real pair of ALS epochs, or on a multiverse over DoD decisions. I searched the web and Crossref, but not Scopus or WoS (`docs/LITERATURE_check_2026-12-06.md`).
 
 ## Reproduce
 
-See `README.md`. All tests run with `.venv/bin/python -m unittest discover -s tests`. The mutation check (`scripts/mutation_check.py`) verifies that the tests catch 14 deliberate bugs.
+See `README.md`.
+
+- All tests run with `.venv/bin/python -m unittest discover -s tests`.
+- `scripts/mutation_check.py` checks that the tests catch 14 deliberate bugs.
