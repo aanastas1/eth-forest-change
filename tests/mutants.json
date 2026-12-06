@@ -1,0 +1,100 @@
+[
+  {
+    "id": "dod-sign",
+    "file": "scripts/eth_change_dod.py",
+    "old": "dod = inputs.diff_raw - inputs.stable_median_diff_m",
+    "new": "dod = inputs.diff_raw + inputs.stable_median_diff_m",
+    "why": "Stable-terrain offset must be removed from the elevation difference."
+  },
+  {
+    "id": "lod-multiplier-ignored",
+    "file": "scripts/eth_change_dod.py",
+    "old": "lod95 = lod_multiplier *",
+    "new": "lod95 = LOD_MULTIPLIER *",
+    "why": "The caller-selected confidence multiplier must control the level of detection."
+  },
+  {
+    "id": "patch-boundary",
+    "file": "scripts/eth_change_dod.py",
+    "old": "sizes < minimum_cells",
+    "new": "sizes <= minimum_cells",
+    "why": "Patches exactly at the minimum mapped area must be retained."
+  },
+  {
+    "id": "nmad-constant",
+    "file": "scripts/eth_change_dtm.py",
+    "old": "1.4826 *",
+    "new": "1.0 *",
+    "why": "NMAD needs the normal-consistency scaling factor."
+  },
+  {
+    "id": "dtm-sum-instead-of-mean",
+    "file": "scripts/eth_change_dtm.py",
+    "old": "mean_z[has_points] = z_sum[has_points] / count[has_points]",
+    "new": "mean_z[has_points] = z_sum[has_points]",
+    "why": "A raster cell represents mean ground elevation, not the sum of its returns."
+  },
+  {
+    "id": "all-classes-as-ground",
+    "file": "scripts/eth_change_dtm.py",
+    "old": "ground = np.asarray(chunk.classification) == GROUND_CLASS",
+    "new": "ground = np.asarray(chunk.classification) >= 0",
+    "why": "Only LAS ground-class points may contribute to the terrain model."
+  },
+  {
+    "id": "robust-plane-no-rejection",
+    "file": "scripts/eth_change_dtm.py",
+    "old": "keep = np.abs(residual - np.median(residual)) <= 3 * nmad(residual)",
+    "new": "keep = np.ones(values.size, dtype=bool)",
+    "why": "Robust plane fitting must reject residual outliers between fitting passes."
+  },
+  {
+    "id": "slope-ignored-in-lod",
+    "file": "scripts/eth_change_dod.py",
+    "old": "sigma_slope = HORIZONTAL_UNCERTAINTY_M * np.tan(np.radians(slope))",
+    "new": "sigma_slope = 0.0 * slope",
+    "why": "Horizontal alignment uncertainty contributes more vertical uncertainty on slopes."
+  },
+  {
+    "id": "coverage-zero-denominator",
+    "file": "scripts/eth_coverage_model.py",
+    "old": "where=denominator > 0",
+    "new": "where=denominator >= 0",
+    "why": "Zero denominators must remain undefined rather than be divided into."
+  },
+  {
+    "id": "coverage-rate-halved",
+    "file": "scripts/eth_coverage_model.py",
+    "old": "return 1.0 - np.exp(-expected_ground_pulses)",
+    "new": "return 1.0 - np.exp(-expected_ground_pulses / 2.0)",
+    "why": "Poisson coverage probability must use the full expected ground-pulse rate."
+  },
+  {
+    "id": "valid-block-boundary",
+    "file": "scripts/eth_coverage_model.py",
+    "old": "valid_block >= MIN_VALID_BLOCK_SHARE * block**2",
+    "new": "valid_block > MIN_VALID_BLOCK_SHARE * block**2",
+    "why": "A block with exactly the configured minimum valid share must be included."
+  },
+  {
+    "id": "multiverse-lod-fixed",
+    "file": "scripts/eth_multiverse.py",
+    "old": "LOD_MULTIPLIERS[spec.lod_confidence_pct]",
+    "new": "LOD_MULTIPLIERS[95]",
+    "why": "Each multiverse run must apply the confidence level in its own specification."
+  },
+  {
+    "id": "multiverse-patch-area-fixed",
+    "file": "scripts/eth_multiverse.py",
+    "old": "filtered, _ = filter_patches(classes, cell, spec.patch_area_m2)",
+    "new": "filtered, _ = filter_patches(classes, cell, 20.0)",
+    "why": "Each run must apply its specified minimum patch area."
+  },
+  {
+    "id": "multiverse-baseline-selection",
+    "file": "scripts/eth_multiverse.py",
+    "old": "return next(run for run in runs if run.varied == \"baseline\")",
+    "new": "return next(run for run in runs if run.varied != \"baseline\")",
+    "why": "Sensitivity summaries must compare variants with the actual baseline run."
+  }
+]
