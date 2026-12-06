@@ -37,8 +37,8 @@
   {
     "id": "all-classes-as-ground",
     "file": "scripts/eth_change_dtm.py",
-    "old": "ground = np.asarray(chunk.classification) == GROUND_CLASS",
-    "new": "ground = np.asarray(chunk.classification) >= 0",
+    "old": "ground = classification == GROUND_CLASS",
+    "new": "ground = classification >= 0",
     "why": "Only LAS ground-class points may contribute to the terrain model."
   },
   {
