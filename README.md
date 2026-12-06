@@ -58,6 +58,27 @@ Scripts run as modules from the repository root, for example `.venv/bin/python -
 
 The raw LAZ files are not in the repository. Their download sources and SHA-256 hashes are listed in `data/results/README.md`.
 
+## How this was made
+
+I wrote the code with AI coding assistants: Claude (Anthropic) coordinated the work and Codex (OpenAI) implemented most scripts from written work orders. My part:
+
+- the research question and the choice of sites;
+- the decisions recorded in `docs/`;
+- reviewing every result and the interpretation in `FINDINGS.md`.
+
+Results went through several checks before entering FINDINGS:
+
+- independent code inspection;
+- unit tests on synthetic data;
+- a mutation check that the tests catch deliberate bugs;
+- regression checks against earlier outputs.
+
+Several errors were found and fixed this way, for example a road-width mismatch in the first injection run and a refactor that silently changed the coverage model. The planning notes in `docs/` and the pre-registration files keep their original wording, including mentions of the assistants. The pre-registrations cannot be edited, because their SHA-256 hashes prove they were written before the tests.
+
+## Licence
+
+The code and results in this repository are released under the MIT License (`LICENSE`). The input data keep their own licences (below).
+
 ## Data licences
 
 - AHN (Netherlands): CC0 / CC BY 4.0, from basisdata.nl.
