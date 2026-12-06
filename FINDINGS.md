@@ -76,7 +76,7 @@ At Janowskie, the offset between surveys is +25.7 cm on sheet 1 and +22.9 cm on 
 
 The sign replicates; the size does not.
 
-My hypothesis was that leaf-on vegetation gets mis-classified as ground. It explains almost nothing: Spearman ρ between the remainder and low-vegetation share is +0.06 on sheet 1 and −0.12 on sheet 2. **The cause is open.** A model that predicts the remainder from point-cloud features is still being computed; the result here is **pending**.
+My hypothesis was that leaf-on vegetation gets mis-classified as ground. It explains almost nothing: Spearman ρ between the remainder and low-vegetation share is +0.06 on sheet 1 and −0.12 on sheet 2. **The cause is open.** I tested whether point-cloud features predict the remainder cell by cell. I used two models, linear and k-nearest-neighbour, on 15 features per epoch and evaluated them on 200 m blocks held out by spatial cross-validation. Out-of-fold R² is 0.13–0.15 on Janowskie (MAE 5.1–5.2 cm against 5.7 cm for the median) and 0.14 on Veluwe. These features therefore explain only a small part of the cell-to-cell variation, and by design none of the mean offset. At Janowskie, the strongest predictor in both models is the mean scan angle of the 2013 survey, followed by the share of strip-overlap points (class 12). Vegetation classes rank lower. This points to **survey geometry (flight strips) of the 2013 acquisition** as the next hypothesis to test, not vegetation (`data/results/residual_ml/`).
 
 For comparison, both Veluwe tiles (same datum) show −3.9 and −1.5 cm.
 

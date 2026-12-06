@@ -1,0 +1,631 @@
+{
+  "features": {
+    "early_ground_count": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_all_count": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_class_3_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_class_4_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_class_5_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_class_12_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_ground_intensity_mean": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_ground_intensity_sd": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_ground_last_only_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_ground_intermediate_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_ground_returns_mean": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_ground_z_sd": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_canopy_proxy": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_slope_deg": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "early_scan_angle_mean": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_ground_count": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_all_count": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_class_3_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_class_4_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_class_5_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_class_12_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_ground_intensity_mean": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_ground_intensity_sd": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_ground_last_only_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_ground_intermediate_share": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_ground_returns_mean": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_ground_z_sd": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_canopy_proxy": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_slope_deg": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise.",
+    "late_scan_angle_mean": "Per-epoch cell statistic; shares use the epoch all-point count, ground statistics use class 2, slope is in degrees, scan angle is mean degrees when present and missing otherwise."
+  },
+  "block_size_m": 200.0,
+  "folds": 5,
+  "seed": 0,
+  "janowskie": {
+    "stable_cells": 108969,
+    "ols": {
+      "r2": 0.12748099846809813,
+      "mae": 0.052151780621757314,
+      "permutation_importance_r2_drop": {
+        "early_ground_count": 0.027806444894261984,
+        "early_all_count": 0.008249911949590794,
+        "early_class_3_share": 0.054586991335705326,
+        "early_class_4_share": 3.801215825904869e-05,
+        "early_class_5_share": 0.043908007643393865,
+        "early_class_12_share": 0.079915606209504,
+        "early_ground_intensity_mean": 0.02966507020120479,
+        "early_ground_intensity_sd": -0.0023417890910236716,
+        "early_ground_last_only_share": 0.0,
+        "early_ground_intermediate_share": 0.0,
+        "early_ground_returns_mean": 0.009483617299672065,
+        "early_ground_z_sd": 0.014839973410803453,
+        "early_canopy_proxy": 0.003391493002725121,
+        "early_slope_deg": 0.0032945387467298026,
+        "early_scan_angle_mean": 0.20928195927342486,
+        "late_ground_count": 0.02334406641079212,
+        "late_all_count": 0.006010856693613009,
+        "late_class_3_share": 0.0015546325327763233,
+        "late_class_4_share": 0.010945544713184097,
+        "late_class_5_share": 0.10211872019406687,
+        "late_class_12_share": -0.004112965791554957,
+        "late_ground_intensity_mean": 0.002036840576760346,
+        "late_ground_intensity_sd": 0.000818788485946631,
+        "late_ground_last_only_share": -3.1697906153205224e-06,
+        "late_ground_intermediate_share": 0.0,
+        "late_ground_returns_mean": 0.005031868226449743,
+        "late_ground_z_sd": -0.000521182904296924,
+        "late_canopy_proxy": 0.03142261290979298,
+        "late_slope_deg": 0.007034649001083193,
+        "late_scan_angle_mean": 0.03568300245497591
+      }
+    },
+    "knn": {
+      "r2": 0.14851320945583002,
+      "mae": 0.051055561065976925,
+      "permutation_importance_r2_drop": {
+        "early_ground_count": 0.007863204069227803,
+        "early_all_count": 0.007792371644432583,
+        "early_class_3_share": 0.007177965899166305,
+        "early_class_4_share": 0.005635478442086894,
+        "early_class_5_share": 0.006033923244199935,
+        "early_class_12_share": 0.016841993525186116,
+        "early_ground_intensity_mean": 0.012829721071296873,
+        "early_ground_intensity_sd": 0.0038939819066233783,
+        "early_ground_last_only_share": 0.0,
+        "early_ground_intermediate_share": 0.0,
+        "early_ground_returns_mean": 0.005385050697278682,
+        "early_ground_z_sd": 0.005178979707174625,
+        "early_canopy_proxy": 0.008573940426545246,
+        "early_slope_deg": 0.004338329539214647,
+        "early_scan_angle_mean": 0.051749680748363946,
+        "late_ground_count": 0.007204586090702736,
+        "late_all_count": 0.00444254325940463,
+        "late_class_3_share": 0.003789349957728838,
+        "late_class_4_share": 0.00432969054998833,
+        "late_class_5_share": 0.0038508973747481967,
+        "late_class_12_share": 0.0015282707515511529,
+        "late_ground_intensity_mean": 0.012033180013553912,
+        "late_ground_intensity_sd": 0.0004320111840018237,
+        "late_ground_last_only_share": 1.4487882592506551e-06,
+        "late_ground_intermediate_share": 0.0,
+        "late_ground_returns_mean": 0.0025530250608070126,
+        "late_ground_z_sd": 0.010951251532041906,
+        "late_canopy_proxy": 0.01013117565872479,
+        "late_slope_deg": 0.010719028571297251,
+        "late_scan_angle_mean": 0.011372462268596895
+      }
+    },
+    "null": {
+      "mae": 0.05647888021362786
+    },
+    "ols_coefficients": {
+      "early_ground_count": {
+        "standardized_coefficient": -0.10958090110938137,
+        "block_bootstrap_ci95": [
+          -0.1731924677353277,
+          -0.03898823065326392
+        ]
+      },
+      "early_all_count": {
+        "standardized_coefficient": 0.06087461029967221,
+        "block_bootstrap_ci95": [
+          0.013748883201059112,
+          0.10690049177262623
+        ]
+      },
+      "early_class_3_share": {
+        "standardized_coefficient": -0.16725954667076579,
+        "block_bootstrap_ci95": [
+          -0.24792680165038553,
+          -0.07177097006943514
+        ]
+      },
+      "early_class_4_share": {
+        "standardized_coefficient": -0.006908702174275227,
+        "block_bootstrap_ci95": [
+          -0.04036442032586316,
+          0.02763389638640983
+        ]
+      },
+      "early_class_5_share": {
+        "standardized_coefficient": -0.14794053201658824,
+        "block_bootstrap_ci95": [
+          -0.24066086277542476,
+          -0.03241636769378743
+        ]
+      },
+      "early_class_12_share": {
+        "standardized_coefficient": -0.21544329966513712,
+        "block_bootstrap_ci95": [
+          -0.3280159091680775,
+          -0.07967957216279142
+        ]
+      },
+      "early_ground_intensity_mean": {
+        "standardized_coefficient": 0.14081426623237087,
+        "block_bootstrap_ci95": [
+          0.06466555874603612,
+          0.21486470967837498
+        ]
+      },
+      "early_ground_intensity_sd": {
+        "standardized_coefficient": -0.017782581262652183,
+        "block_bootstrap_ci95": [
+          -0.07075245207917766,
+          0.04154400503922686
+        ]
+      },
+      "early_ground_last_only_share": {
+        "standardized_coefficient": 4.878042414446781e-16,
+        "block_bootstrap_ci95": [
+          -4.860695179687013e-16,
+          4.44414470501808e-16
+        ]
+      },
+      "early_ground_intermediate_share": {
+        "standardized_coefficient": -2.4424906541753446e-16,
+        "block_bootstrap_ci95": [
+          -3.313755519984696e-16,
+          3.401792736390517e-16
+        ]
+      },
+      "early_ground_returns_mean": {
+        "standardized_coefficient": 0.07520841420694213,
+        "block_bootstrap_ci95": [
+          0.02473059739793411,
+          0.12287953763519636
+        ]
+      },
+      "early_ground_z_sd": {
+        "standardized_coefficient": -0.08424363674617344,
+        "block_bootstrap_ci95": [
+          -0.10381090168320535,
+          -0.06459427787138382
+        ]
+      },
+      "early_canopy_proxy": {
+        "standardized_coefficient": 0.042087615695570166,
+        "block_bootstrap_ci95": [
+          -0.002632552675215474,
+          0.08701734058193217
+        ]
+      },
+      "early_slope_deg": {
+        "standardized_coefficient": 0.04569416920789858,
+        "block_bootstrap_ci95": [
+          0.00908360471901502,
+          0.08272524501272843
+        ]
+      },
+      "early_scan_angle_mean": {
+        "standardized_coefficient": -0.36629659988428476,
+        "block_bootstrap_ci95": [
+          -0.4452714076107475,
+          -0.27717754161735897
+        ]
+      },
+      "late_ground_count": {
+        "standardized_coefficient": -0.09305060346562066,
+        "block_bootstrap_ci95": [
+          -0.1508544839808949,
+          -0.037458607044176445
+        ]
+      },
+      "late_all_count": {
+        "standardized_coefficient": 0.046737630888433385,
+        "block_bootstrap_ci95": [
+          -0.0008787121174662778,
+          0.09032832342355636
+        ]
+      },
+      "late_class_3_share": {
+        "standardized_coefficient": -0.04112360746796713,
+        "block_bootstrap_ci95": [
+          -0.11772042330968223,
+          0.02597223764783984
+        ]
+      },
+      "late_class_4_share": {
+        "standardized_coefficient": -0.0779973009771262,
+        "block_bootstrap_ci95": [
+          -0.12162220634400107,
+          -0.03152676834628231
+        ]
+      },
+      "late_class_5_share": {
+        "standardized_coefficient": -0.2169862021944538,
+        "block_bootstrap_ci95": [
+          -0.34626107271356826,
+          -0.10447292129066506
+        ]
+      },
+      "late_class_12_share": {
+        "standardized_coefficient": -0.00172884514033467,
+        "block_bootstrap_ci95": [
+          -0.1414950805073611,
+          0.1307964638723468
+        ]
+      },
+      "late_ground_intensity_mean": {
+        "standardized_coefficient": -0.018838509131305924,
+        "block_bootstrap_ci95": [
+          -0.10388631903620167,
+          0.07198661560076097
+        ]
+      },
+      "late_ground_intensity_sd": {
+        "standardized_coefficient": 0.02086516436187781,
+        "block_bootstrap_ci95": [
+          -0.0003607898081803007,
+          0.03934195960140611
+        ]
+      },
+      "late_ground_last_only_share": {
+        "standardized_coefficient": -0.001712135284056888,
+        "block_bootstrap_ci95": [
+          -0.0039420150593824565,
+          0.001023578631524217
+        ]
+      },
+      "late_ground_intermediate_share": {
+        "standardized_coefficient": 0.0007568329014182782,
+        "block_bootstrap_ci95": [
+          -6.60062282609175e-17,
+          0.0022400162358561172
+        ]
+      },
+      "late_ground_returns_mean": {
+        "standardized_coefficient": -0.05582047906661665,
+        "block_bootstrap_ci95": [
+          -0.13240213563119288,
+          0.019936923655360973
+        ]
+      },
+      "late_ground_z_sd": {
+        "standardized_coefficient": 0.008758756349838746,
+        "block_bootstrap_ci95": [
+          -0.02613036971950024,
+          0.04437908858847233
+        ]
+      },
+      "late_canopy_proxy": {
+        "standardized_coefficient": 0.134792532265801,
+        "block_bootstrap_ci95": [
+          0.07219077605570762,
+          0.190931710688267
+        ]
+      },
+      "late_slope_deg": {
+        "standardized_coefficient": 0.06328436102548998,
+        "block_bootstrap_ci95": [
+          0.024635455395057595,
+          0.1002236847274081
+        ]
+      },
+      "late_scan_angle_mean": {
+        "standardized_coefficient": -0.143385649873275,
+        "block_bootstrap_ci95": [
+          -0.21049711750404693,
+          -0.06428256746339735
+        ]
+      }
+    },
+    "knn_selected_k_by_fold": [
+      50,
+      50,
+      50,
+      50,
+      50
+    ]
+  },
+  "veluwe": {
+    "stable_cells": 199901,
+    "ols": {
+      "r2": 0.1379824164968494,
+      "mae": 0.03105640332439031,
+      "permutation_importance_r2_drop": {
+        "early_ground_count": 0.003512765276185048,
+        "early_all_count": 0.003618968524167876,
+        "early_class_3_share": 0.0,
+        "early_class_4_share": 0.0,
+        "early_class_5_share": 0.0,
+        "early_class_12_share": 0.0,
+        "early_ground_intensity_mean": 0.06624206380972919,
+        "early_ground_intensity_sd": 0.010085242624732094,
+        "early_ground_last_only_share": 0.0004529018557384301,
+        "early_ground_intermediate_share": 0.00021019072031758235,
+        "early_ground_returns_mean": 0.08098342628400479,
+        "early_ground_z_sd": 0.2887504290080697,
+        "early_canopy_proxy": -0.0014382399896615272,
+        "early_slope_deg": 0.007455477499554997,
+        "early_scan_angle_mean": -5.4605119261141866e-05,
+        "late_ground_count": 0.037009554672167266,
+        "late_all_count": 0.007769301769280923,
+        "late_class_3_share": 0.0,
+        "late_class_4_share": 0.0,
+        "late_class_5_share": 0.0,
+        "late_class_12_share": 0.0,
+        "late_ground_intensity_mean": 0.004104095350384029,
+        "late_ground_intensity_sd": -0.00046022878389506694,
+        "late_ground_last_only_share": 0.0,
+        "late_ground_intermediate_share": 0.0,
+        "late_ground_returns_mean": 0.0006947973407356312,
+        "late_ground_z_sd": 0.15169503467281065,
+        "late_canopy_proxy": 0.0015233167758975652,
+        "late_slope_deg": 0.00019762254670285806,
+        "late_scan_angle_mean": -0.0038536895495078216
+      }
+    },
+    "knn": {
+      "r2": 0.1406483995283747,
+      "mae": 0.030978812909358562,
+      "permutation_importance_r2_drop": {
+        "early_ground_count": 0.009985379565694008,
+        "early_all_count": 0.0029169957061009333,
+        "early_class_3_share": 0.0,
+        "early_class_4_share": 0.0,
+        "early_class_5_share": 0.0,
+        "early_class_12_share": 0.0,
+        "early_ground_intensity_mean": 0.02350985264302119,
+        "early_ground_intensity_sd": 0.027138157629632897,
+        "early_ground_last_only_share": 1.0346441646769122e-06,
+        "early_ground_intermediate_share": -1.4185740655037193e-05,
+        "early_ground_returns_mean": 0.02696505734645116,
+        "early_ground_z_sd": 0.0888213218633318,
+        "early_canopy_proxy": 0.0091269056287836,
+        "early_slope_deg": 0.0013859470564924203,
+        "early_scan_angle_mean": 0.003763729340848454,
+        "late_ground_count": 0.009801972298794981,
+        "late_all_count": -0.0010450917836655194,
+        "late_class_3_share": 0.0,
+        "late_class_4_share": 0.0,
+        "late_class_5_share": 0.0,
+        "late_class_12_share": 0.0,
+        "late_ground_intensity_mean": 0.003085652541763406,
+        "late_ground_intensity_sd": 0.0005237879757996611,
+        "late_ground_last_only_share": 0.0,
+        "late_ground_intermediate_share": 0.0,
+        "late_ground_returns_mean": 0.007946959391231023,
+        "late_ground_z_sd": 0.03188375132907839,
+        "late_canopy_proxy": 0.013585825909713689,
+        "late_slope_deg": 0.0035212309669798714,
+        "late_scan_angle_mean": 0.00957584570697112
+      }
+    },
+    "null": {
+      "mae": 0.03445344136774839
+    },
+    "ols_coefficients": {
+      "early_ground_count": {
+        "standardized_coefficient": 0.045538734210866155,
+        "block_bootstrap_ci95": [
+          0.0017914811430223766,
+          0.08785765275497025
+        ]
+      },
+      "early_all_count": {
+        "standardized_coefficient": -0.03848183915731337,
+        "block_bootstrap_ci95": [
+          -0.07022898164188791,
+          -0.004993907746709451
+        ]
+      },
+      "early_class_3_share": {
+        "standardized_coefficient": 1.9428902930940238e-17,
+        "block_bootstrap_ci95": [
+          -1.2151737949217533e-16,
+          1.3877787807814457e-16
+        ]
+      },
+      "early_class_4_share": {
+        "standardized_coefficient": 1.2932363513407096e-16,
+        "block_bootstrap_ci95": [
+          -1.6653345369377348e-16,
+          1.6653345369377348e-16
+        ]
+      },
+      "early_class_5_share": {
+        "standardized_coefficient": -5.551115123125783e-18,
+        "block_bootstrap_ci95": [
+          -1.8041124150158794e-16,
+          1.6653345369377348e-16
+        ]
+      },
+      "early_class_12_share": {
+        "standardized_coefficient": 8.031769693772616e-17,
+        "block_bootstrap_ci95": [
+          -1.734723475976807e-16,
+          1.787198861125105e-16
+        ]
+      },
+      "early_ground_intensity_mean": {
+        "standardized_coefficient": 0.184620849467007,
+        "block_bootstrap_ci95": [
+          0.12769784616561394,
+          0.2404607925009139
+        ]
+      },
+      "early_ground_intensity_sd": {
+        "standardized_coefficient": 0.07474626808962112,
+        "block_bootstrap_ci95": [
+          0.04588660787745359,
+          0.1041426827298801
+        ]
+      },
+      "early_ground_last_only_share": {
+        "standardized_coefficient": 0.012075606814004509,
+        "block_bootstrap_ci95": [
+          1.3060460034172731e-05,
+          0.02879497956162413
+        ]
+      },
+      "early_ground_intermediate_share": {
+        "standardized_coefficient": 0.01040127566219121,
+        "block_bootstrap_ci95": [
+          -0.0002543929573339648,
+          0.025056593296540104
+        ]
+      },
+      "early_ground_returns_mean": {
+        "standardized_coefficient": 0.20607847452637743,
+        "block_bootstrap_ci95": [
+          0.14891926309932263,
+          0.2632017921497662
+        ]
+      },
+      "early_ground_z_sd": {
+        "standardized_coefficient": -0.39180446702524235,
+        "block_bootstrap_ci95": [
+          -0.42011115852682546,
+          -0.3519468820346401
+        ]
+      },
+      "early_canopy_proxy": {
+        "standardized_coefficient": -0.006962865589277988,
+        "block_bootstrap_ci95": [
+          -0.06439575483834221,
+          0.047433463919921884
+        ]
+      },
+      "early_slope_deg": {
+        "standardized_coefficient": 0.057182192264460065,
+        "block_bootstrap_ci95": [
+          0.03279098859299653,
+          0.08261603625584597
+        ]
+      },
+      "early_scan_angle_mean": {
+        "standardized_coefficient": 0.061285542298387896,
+        "block_bootstrap_ci95": [
+          -0.010626010070392083,
+          0.1297582812441837
+        ]
+      },
+      "late_ground_count": {
+        "standardized_coefficient": -0.133478097952387,
+        "block_bootstrap_ci95": [
+          -0.18843961113325672,
+          -0.08187258572632347
+        ]
+      },
+      "late_all_count": {
+        "standardized_coefficient": 0.08884769728016022,
+        "block_bootstrap_ci95": [
+          0.036411004554854395,
+          0.1466571756529619
+        ]
+      },
+      "late_class_3_share": {
+        "standardized_coefficient": -3.469446951953614e-18,
+        "block_bootstrap_ci95": [
+          -5.551115123125783e-17,
+          5.551115123125783e-17
+        ]
+      },
+      "late_class_4_share": {
+        "standardized_coefficient": -5.551115123125783e-18,
+        "block_bootstrap_ci95": [
+          -5.551115123125783e-17,
+          5.551115123125783e-17
+        ]
+      },
+      "late_class_5_share": {
+        "standardized_coefficient": 2.2204460492503132e-17,
+        "block_bootstrap_ci95": [
+          -5.551115123125783e-17,
+          5.551115123125783e-17
+        ]
+      },
+      "late_class_12_share": {
+        "standardized_coefficient": 6.938893903907228e-18,
+        "block_bootstrap_ci95": [
+          -2.7755575615628914e-17,
+          5.551115123125783e-17
+        ]
+      },
+      "late_ground_intensity_mean": {
+        "standardized_coefficient": -0.053838922414464085,
+        "block_bootstrap_ci95": [
+          -0.10267381529930557,
+          -0.002722313251705395
+        ]
+      },
+      "late_ground_intensity_sd": {
+        "standardized_coefficient": 0.0012785192378113853,
+        "block_bootstrap_ci95": [
+          -0.033547705855221,
+          0.02918172649820665
+        ]
+      },
+      "late_ground_last_only_share": {
+        "standardized_coefficient": -0.003094081592534316,
+        "block_bootstrap_ci95": [
+          -0.006158681800565176,
+          0.0
+        ]
+      },
+      "late_ground_intermediate_share": {
+        "standardized_coefficient": 0.0,
+        "block_bootstrap_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "late_ground_returns_mean": {
+        "standardized_coefficient": -0.01350306769632198,
+        "block_bootstrap_ci95": [
+          -0.042670551430904445,
+          0.015662881128004267
+        ]
+      },
+      "late_ground_z_sd": {
+        "standardized_coefficient": 0.27260235387191933,
+        "block_bootstrap_ci95": [
+          0.23620917250814663,
+          0.3073333276227718
+        ]
+      },
+      "late_canopy_proxy": {
+        "standardized_coefficient": -0.011108237419577126,
+        "block_bootstrap_ci95": [
+          -0.06886731365566828,
+          0.03944784614741211
+        ]
+      },
+      "late_slope_deg": {
+        "standardized_coefficient": -0.018693032677594916,
+        "block_bootstrap_ci95": [
+          -0.053564242758941,
+          0.014201144406627824
+        ]
+      },
+      "late_scan_angle_mean": {
+        "standardized_coefficient": -0.014562279188223271,
+        "block_bootstrap_ci95": [
+          -0.11827876336953629,
+          0.09252745955203613
+        ]
+      }
+    },
+    "knn_selected_k_by_fold": [
+      50,
+      50,
+      50,
+      50,
+      50
+    ]
+  }
+}
