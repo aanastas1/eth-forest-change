@@ -1,0 +1,27 @@
+{
+  "site": "janowskie",
+  "early": "5406_514269_M-34-57-B-b-1-4-2.laz",
+  "late": "83501_1762551_M-34-57-B-b-1-4-2.laz",
+  "cell_m": 2.0,
+  "grid": {
+    "x0": 741834.0,
+    "y1": 314396.0,
+    "cols": 579,
+    "rows": 605
+  },
+  "cells_with_ground_early_pct": 80.3,
+  "cells_with_ground_late_pct": 74.3,
+  "cells_with_ground_both_pct": 67.0,
+  "stable_rule": "slope<5.0 deg on late DTM and >= 2 ground points per cell in both",
+  "stable_cells": 134069,
+  "stable_median_diff_m": 0.2573076923076769,
+  "stable_nmad_m": 0.06396088461539776,
+  "stable_p05_m": 0.12547619047618924,
+  "stable_p95_m": 0.3646004784688897,
+  "plane": {
+    "offset_m": 0.2568883710009264,
+    "tilt_x_mm_per_km": 2.28488816001579,
+    "tilt_y_mm_per_km": 13.620666160081264,
+    "inliers": 131150
+  }
+}

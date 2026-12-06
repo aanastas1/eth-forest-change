@@ -1,0 +1,4 @@
+.venv/
+data/raw/
+*.tif
+__pycache__/
