@@ -1,0 +1,1428 @@
+{
+  "status": "unverified_candidates",
+  "defaults": {
+    "minimum_length_m": 20.0,
+    "minimum_elongation": 4.0,
+    "maximum_width_m": 8.0,
+    "endpoint_gap_m": 6.0,
+    "orientation_tolerance_deg": 20.0
+  },
+  "injection_evaluation": {
+    "by_depth_width_density_stratum": {
+      "full:all:depth=0.05:width=3": {
+        "recall": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "truth_count": 43
+      },
+      "full:all:depth=0.05:width=6": {
+        "recall": 0.04878048780487805,
+        "ci95_low": 0.0,
+        "ci95_high": 0.12195121951219512,
+        "truth_count": 41
+      },
+      "full:all:depth=0.1:width=3": {
+        "recall": 0.42857142857142855,
+        "ci95_low": 0.2926829268292683,
+        "ci95_high": 0.5853658536585366,
+        "truth_count": 42
+      },
+      "full:all:depth=0.1:width=6": {
+        "recall": 0.4634146341463415,
+        "ci95_low": 0.30928571428571433,
+        "ci95_high": 0.627906976744186,
+        "truth_count": 41
+      },
+      "full:all:depth=0.2:width=3": {
+        "recall": 0.6976744186046512,
+        "ci95_low": 0.5581395348837209,
+        "ci95_high": 0.8372093023255814,
+        "truth_count": 43
+      },
+      "full:all:depth=0.2:width=6": {
+        "recall": 0.6976744186046512,
+        "ci95_low": 0.5813049095607236,
+        "ci95_high": 0.825,
+        "truth_count": 43
+      },
+      "full:all:depth=0.4:width=3": {
+        "recall": 0.9024390243902439,
+        "ci95_low": 0.8048780487804879,
+        "ci95_high": 0.975609756097561,
+        "truth_count": 41
+      },
+      "full:all:depth=0.4:width=6": {
+        "recall": 0.8571428571428571,
+        "ci95_low": 0.7380952380952381,
+        "ci95_high": 0.9523809523809523,
+        "truth_count": 42
+      },
+      "full:forest:depth=0.05:width=3": {
+        "recall": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "truth_count": 42
+      },
+      "full:forest:depth=0.05:width=6": {
+        "recall": 0.05555555555555555,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1388888888888889,
+        "truth_count": 36
+      },
+      "full:forest:depth=0.1:width=3": {
+        "recall": 0.425,
+        "ci95_low": 0.281875,
+        "ci95_high": 0.575,
+        "truth_count": 40
+      },
+      "full:forest:depth=0.1:width=6": {
+        "recall": 0.48717948717948717,
+        "ci95_low": 0.3333333333333333,
+        "ci95_high": 0.6585365853658537,
+        "truth_count": 39
+      },
+      "full:forest:depth=0.2:width=3": {
+        "recall": 0.7,
+        "ci95_low": 0.55,
+        "ci95_high": 0.85,
+        "truth_count": 40
+      },
+      "full:forest:depth=0.2:width=6": {
+        "recall": 0.6976744186046512,
+        "ci95_low": 0.5813953488372093,
+        "ci95_high": 0.8183522727272726,
+        "truth_count": 43
+      },
+      "full:forest:depth=0.4:width=3": {
+        "recall": 0.9,
+        "ci95_low": 0.8,
+        "ci95_high": 0.975,
+        "truth_count": 40
+      },
+      "full:forest:depth=0.4:width=6": {
+        "recall": 0.8717948717948718,
+        "ci95_low": 0.7631578947368421,
+        "ci95_high": 0.9736842105263158,
+        "truth_count": 39
+      },
+      "thinned:all:depth=0.05:width=3": {
+        "recall": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "truth_count": 43
+      },
+      "thinned:all:depth=0.05:width=6": {
+        "recall": 0.04878048780487805,
+        "ci95_low": 0.0,
+        "ci95_high": 0.12195121951219512,
+        "truth_count": 41
+      },
+      "thinned:all:depth=0.1:width=3": {
+        "recall": 0.23809523809523808,
+        "ci95_low": 0.11627906976744186,
+        "ci95_high": 0.3811846689895468,
+        "truth_count": 42
+      },
+      "thinned:all:depth=0.1:width=6": {
+        "recall": 0.3170731707317073,
+        "ci95_low": 0.18594080338266386,
+        "ci95_high": 0.4634146341463415,
+        "truth_count": 41
+      },
+      "thinned:all:depth=0.2:width=3": {
+        "recall": 0.4883720930232558,
+        "ci95_low": 0.3488372093023256,
+        "ci95_high": 0.6511627906976745,
+        "truth_count": 43
+      },
+      "thinned:all:depth=0.2:width=6": {
+        "recall": 0.46511627906976744,
+        "ci95_low": 0.3191489361702128,
+        "ci95_high": 0.6280629608621666,
+        "truth_count": 43
+      },
+      "thinned:all:depth=0.4:width=3": {
+        "recall": 0.6097560975609756,
+        "ci95_low": 0.4523809523809524,
+        "ci95_high": 0.7560975609756098,
+        "truth_count": 41
+      },
+      "thinned:all:depth=0.4:width=6": {
+        "recall": 0.6904761904761905,
+        "ci95_low": 0.5476190476190477,
+        "ci95_high": 0.8181818181818182,
+        "truth_count": 42
+      },
+      "thinned:forest:depth=0.05:width=3": {
+        "recall": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "truth_count": 42
+      },
+      "thinned:forest:depth=0.05:width=6": {
+        "recall": 0.05555555555555555,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1388888888888889,
+        "truth_count": 36
+      },
+      "thinned:forest:depth=0.1:width=3": {
+        "recall": 0.225,
+        "ci95_low": 0.1,
+        "ci95_high": 0.358974358974359,
+        "truth_count": 40
+      },
+      "thinned:forest:depth=0.1:width=6": {
+        "recall": 0.3333333333333333,
+        "ci95_low": 0.19031954887218044,
+        "ci95_high": 0.5,
+        "truth_count": 39
+      },
+      "thinned:forest:depth=0.2:width=3": {
+        "recall": 0.475,
+        "ci95_low": 0.325,
+        "ci95_high": 0.625,
+        "truth_count": 40
+      },
+      "thinned:forest:depth=0.2:width=6": {
+        "recall": 0.46511627906976744,
+        "ci95_low": 0.3181818181818182,
+        "ci95_high": 0.6190476190476191,
+        "truth_count": 43
+      },
+      "thinned:forest:depth=0.4:width=3": {
+        "recall": 0.6,
+        "ci95_low": 0.44178956324446966,
+        "ci95_high": 0.7692307692307693,
+        "truth_count": 40
+      },
+      "thinned:forest:depth=0.4:width=6": {
+        "recall": 0.6923076923076923,
+        "ci95_low": 0.5526315789473685,
+        "ci95_high": 0.825,
+        "truth_count": 39
+      }
+    },
+    "candidate_metrics_by_density": {
+      "full": {
+        "precision": 0.610223642172524,
+        "false_positive_candidates": 122,
+        "false_positives_per_km2": 30.5
+      },
+      "thinned": {
+        "precision": 0.6965174129353234,
+        "false_positive_candidates": 61,
+        "false_positives_per_km2": 15.25
+      }
+    },
+    "layouts": [
+      {
+        "layout_id": 0,
+        "density": "full",
+        "candidate_count": 78,
+        "true_positive_candidates": 49,
+        "false_positive_candidates": 29,
+        "recall": 0.5116279069767442,
+        "precision": 0.6282051282051282,
+        "false_positives_per_km2": 29.0
+      },
+      {
+        "layout_id": 0,
+        "density": "thinned",
+        "candidate_count": 47,
+        "true_positive_candidates": 32,
+        "false_positive_candidates": 15,
+        "recall": 0.3372093023255814,
+        "precision": 0.6808510638297872,
+        "false_positives_per_km2": 15.0
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "candidate_count": 76,
+        "true_positive_candidates": 44,
+        "false_positive_candidates": 32,
+        "recall": 0.4819277108433735,
+        "precision": 0.5789473684210527,
+        "false_positives_per_km2": 32.0
+      },
+      {
+        "layout_id": 1,
+        "density": "thinned",
+        "candidate_count": 50,
+        "true_positive_candidates": 39,
+        "false_positive_candidates": 11,
+        "recall": 0.40963855421686746,
+        "precision": 0.78,
+        "false_positives_per_km2": 11.0
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "candidate_count": 80,
+        "true_positive_candidates": 48,
+        "false_positive_candidates": 32,
+        "recall": 0.5357142857142857,
+        "precision": 0.6,
+        "false_positives_per_km2": 32.0
+      },
+      {
+        "layout_id": 2,
+        "density": "thinned",
+        "candidate_count": 53,
+        "true_positive_candidates": 34,
+        "false_positive_candidates": 19,
+        "recall": 0.3333333333333333,
+        "precision": 0.6415094339622641,
+        "false_positives_per_km2": 19.0
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "candidate_count": 79,
+        "true_positive_candidates": 50,
+        "false_positive_candidates": 29,
+        "recall": 0.5180722891566265,
+        "precision": 0.6329113924050633,
+        "false_positives_per_km2": 29.0
+      },
+      {
+        "layout_id": 3,
+        "density": "thinned",
+        "candidate_count": 51,
+        "true_positive_candidates": 35,
+        "false_positive_candidates": 16,
+        "recall": 0.3493975903614458,
+        "precision": 0.6862745098039216,
+        "false_positives_per_km2": 16.0
+      }
+    ],
+    "sensitivity": {
+      "length=10:elongation=3": {
+        "recall": 0.725,
+        "false_positives_per_km2": 140.5,
+        "recovered_count": 29,
+        "truth_count": 40
+      },
+      "length=10:elongation=4": {
+        "recall": 0.725,
+        "false_positives_per_km2": 119.0,
+        "recovered_count": 29,
+        "truth_count": 40
+      },
+      "length=10:elongation=6": {
+        "recall": 0.675,
+        "false_positives_per_km2": 42.5,
+        "recovered_count": 27,
+        "truth_count": 40
+      },
+      "length=20:elongation=3": {
+        "recall": 0.7,
+        "false_positives_per_km2": 31.25,
+        "recovered_count": 28,
+        "truth_count": 40
+      },
+      "length=20:elongation=4": {
+        "recall": 0.7,
+        "false_positives_per_km2": 30.5,
+        "recovered_count": 28,
+        "truth_count": 40
+      },
+      "length=20:elongation=6": {
+        "recall": 0.675,
+        "false_positives_per_km2": 23.25,
+        "recovered_count": 27,
+        "truth_count": 40
+      },
+      "length=40:elongation=3": {
+        "recall": 0.425,
+        "false_positives_per_km2": 2.25,
+        "recovered_count": 17,
+        "truth_count": 40
+      },
+      "length=40:elongation=4": {
+        "recall": 0.425,
+        "false_positives_per_km2": 2.25,
+        "recovered_count": 17,
+        "truth_count": 40
+      },
+      "length=40:elongation=6": {
+        "recall": 0.425,
+        "false_positives_per_km2": 2.25,
+        "recovered_count": 17,
+        "truth_count": 40
+      }
+    },
+    "sensitivity_by_layout": [
+      {
+        "layout_id": 0,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.5,
+        "false_positives_per_km2": 142.0,
+        "recovered_count": 5,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.5,
+        "false_positives_per_km2": 122.0,
+        "recovered_count": 5,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.5,
+        "false_positives_per_km2": 41.0,
+        "recovered_count": 5,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.5,
+        "false_positives_per_km2": 29.0,
+        "recovered_count": 5,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.5,
+        "false_positives_per_km2": 29.0,
+        "recovered_count": 5,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.5,
+        "false_positives_per_km2": 22.0,
+        "recovered_count": 5,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.1,
+        "false_positives_per_km2": 1.0,
+        "recovered_count": 1,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.1,
+        "false_positives_per_km2": 1.0,
+        "recovered_count": 1,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.1,
+        "false_positives_per_km2": 1.0,
+        "recovered_count": 1,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.6,
+        "false_positives_per_km2": 139.0,
+        "recovered_count": 6,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.6,
+        "false_positives_per_km2": 117.0,
+        "recovered_count": 6,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.6,
+        "false_positives_per_km2": 44.0,
+        "recovered_count": 6,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.6,
+        "false_positives_per_km2": 33.0,
+        "recovered_count": 6,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.6,
+        "false_positives_per_km2": 32.0,
+        "recovered_count": 6,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.6,
+        "false_positives_per_km2": 25.0,
+        "recovered_count": 6,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.5,
+        "false_positives_per_km2": 3.0,
+        "recovered_count": 5,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.5,
+        "false_positives_per_km2": 3.0,
+        "recovered_count": 5,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.5,
+        "false_positives_per_km2": 3.0,
+        "recovered_count": 5,
+        "truth_count": 10
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.8888888888888888,
+        "false_positives_per_km2": 142.0,
+        "recovered_count": 8,
+        "truth_count": 9
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.8888888888888888,
+        "false_positives_per_km2": 119.0,
+        "recovered_count": 8,
+        "truth_count": 9
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.6666666666666666,
+        "false_positives_per_km2": 43.0,
+        "recovered_count": 6,
+        "truth_count": 9
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.7777777777777778,
+        "false_positives_per_km2": 33.0,
+        "recovered_count": 7,
+        "truth_count": 9
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.7777777777777778,
+        "false_positives_per_km2": 32.0,
+        "recovered_count": 7,
+        "truth_count": 9
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.6666666666666666,
+        "false_positives_per_km2": 24.0,
+        "recovered_count": 6,
+        "truth_count": 9
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.4444444444444444,
+        "false_positives_per_km2": 3.0,
+        "recovered_count": 4,
+        "truth_count": 9
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.4444444444444444,
+        "false_positives_per_km2": 3.0,
+        "recovered_count": 4,
+        "truth_count": 9
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.4444444444444444,
+        "false_positives_per_km2": 3.0,
+        "recovered_count": 4,
+        "truth_count": 9
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.9090909090909091,
+        "false_positives_per_km2": 139.0,
+        "recovered_count": 10,
+        "truth_count": 11
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.9090909090909091,
+        "false_positives_per_km2": 118.0,
+        "recovered_count": 10,
+        "truth_count": 11
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "minimum_length_m": 10.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.9090909090909091,
+        "false_positives_per_km2": 42.0,
+        "recovered_count": 10,
+        "truth_count": 11
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.9090909090909091,
+        "false_positives_per_km2": 30.0,
+        "recovered_count": 10,
+        "truth_count": 11
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.9090909090909091,
+        "false_positives_per_km2": 29.0,
+        "recovered_count": 10,
+        "truth_count": 11
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "minimum_length_m": 20.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.9090909090909091,
+        "false_positives_per_km2": 22.0,
+        "recovered_count": 10,
+        "truth_count": 11
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 3.0,
+        "recall_20cm_3m_forest_full": 0.6363636363636364,
+        "false_positives_per_km2": 2.0,
+        "recovered_count": 7,
+        "truth_count": 11
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 4.0,
+        "recall_20cm_3m_forest_full": 0.6363636363636364,
+        "false_positives_per_km2": 2.0,
+        "recovered_count": 7,
+        "truth_count": 11
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "minimum_length_m": 40.0,
+        "minimum_elongation": 6.0,
+        "recall_20cm_3m_forest_full": 0.6363636363636364,
+        "false_positives_per_km2": 2.0,
+        "recovered_count": 7,
+        "truth_count": 11
+      }
+    ],
+    "high_depth_sanity": [
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:6",
+        "candidate_overlap_cells": 200,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:8",
+        "candidate_overlap_cells": 123,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:16",
+        "candidate_overlap_cells": 289,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:18",
+        "candidate_overlap_cells": 72,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:26",
+        "candidate_overlap_cells": 280,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:28",
+        "candidate_overlap_cells": 149,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:36",
+        "candidate_overlap_cells": 277,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:38",
+        "candidate_overlap_cells": 0,
+        "candidate_recovers": false,
+        "failure_reasons": [
+          "too_short",
+          "fragmented_or_insufficient_overlap"
+        ]
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:46",
+        "candidate_overlap_cells": 263,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:48",
+        "candidate_overlap_cells": 144,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:56",
+        "candidate_overlap_cells": 91,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:58",
+        "candidate_overlap_cells": 63,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:66",
+        "candidate_overlap_cells": 0,
+        "candidate_recovers": false,
+        "failure_reasons": [
+          "too_wide",
+          "fragmented_or_insufficient_overlap"
+        ]
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:68",
+        "candidate_overlap_cells": 146,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:76",
+        "candidate_overlap_cells": 242,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:78",
+        "candidate_overlap_cells": 137,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:86",
+        "candidate_overlap_cells": 229,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:88",
+        "candidate_overlap_cells": 65,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:96",
+        "candidate_overlap_cells": 276,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 0,
+        "density": "full",
+        "polygon_id": "0:98",
+        "candidate_overlap_cells": 147,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:0",
+        "candidate_overlap_cells": 142,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:7",
+        "candidate_overlap_cells": 0,
+        "candidate_recovers": false,
+        "failure_reasons": [
+          "too_wide",
+          "fragmented_or_insufficient_overlap"
+        ]
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:17",
+        "candidate_overlap_cells": 294,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:20",
+        "candidate_overlap_cells": 142,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:27",
+        "candidate_overlap_cells": 274,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:30",
+        "candidate_overlap_cells": 46,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:37",
+        "candidate_overlap_cells": 214,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:40",
+        "candidate_overlap_cells": 126,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:47",
+        "candidate_overlap_cells": 300,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:50",
+        "candidate_overlap_cells": 119,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:57",
+        "candidate_overlap_cells": 300,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:60",
+        "candidate_overlap_cells": 118,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:67",
+        "candidate_overlap_cells": 231,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:70",
+        "candidate_overlap_cells": 134,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:77",
+        "candidate_overlap_cells": 162,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:80",
+        "candidate_overlap_cells": 144,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:87",
+        "candidate_overlap_cells": 236,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:90",
+        "candidate_overlap_cells": 150,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:97",
+        "candidate_overlap_cells": 295,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 1,
+        "density": "full",
+        "polygon_id": "1:100",
+        "candidate_overlap_cells": 137,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:4",
+        "candidate_overlap_cells": 219,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:8",
+        "candidate_overlap_cells": 118,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:14",
+        "candidate_overlap_cells": 0,
+        "candidate_recovers": false,
+        "failure_reasons": [
+          "too_short",
+          "fragmented_or_insufficient_overlap"
+        ]
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:18",
+        "candidate_overlap_cells": 139,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:24",
+        "candidate_overlap_cells": 0,
+        "candidate_recovers": false,
+        "failure_reasons": [
+          "too_short",
+          "not_elongated",
+          "fragmented_or_insufficient_overlap"
+        ]
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:28",
+        "candidate_overlap_cells": 134,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:34",
+        "candidate_overlap_cells": 298,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:38",
+        "candidate_overlap_cells": 0,
+        "candidate_recovers": false,
+        "failure_reasons": [
+          "too_short",
+          "fragmented_or_insufficient_overlap"
+        ]
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:44",
+        "candidate_overlap_cells": 301,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:48",
+        "candidate_overlap_cells": 139,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:54",
+        "candidate_overlap_cells": 0,
+        "candidate_recovers": false,
+        "failure_reasons": [
+          "too_short",
+          "not_elongated",
+          "fragmented_or_insufficient_overlap"
+        ]
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:58",
+        "candidate_overlap_cells": 126,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:64",
+        "candidate_overlap_cells": 286,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:68",
+        "candidate_overlap_cells": 94,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:74",
+        "candidate_overlap_cells": 294,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:78",
+        "candidate_overlap_cells": 134,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:84",
+        "candidate_overlap_cells": 286,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:88",
+        "candidate_overlap_cells": 111,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:94",
+        "candidate_overlap_cells": 99,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:98",
+        "candidate_overlap_cells": 122,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 2,
+        "density": "full",
+        "polygon_id": "2:104",
+        "candidate_overlap_cells": 293,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:0",
+        "candidate_overlap_cells": 95,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:9",
+        "candidate_overlap_cells": 143,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:10",
+        "candidate_overlap_cells": 295,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:19",
+        "candidate_overlap_cells": 117,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:20",
+        "candidate_overlap_cells": 274,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:29",
+        "candidate_overlap_cells": 149,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:30",
+        "candidate_overlap_cells": 207,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:40",
+        "candidate_overlap_cells": 187,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:49",
+        "candidate_overlap_cells": 52,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:50",
+        "candidate_overlap_cells": 173,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:59",
+        "candidate_overlap_cells": 132,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:60",
+        "candidate_overlap_cells": 247,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:69",
+        "candidate_overlap_cells": 69,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:70",
+        "candidate_overlap_cells": 235,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:79",
+        "candidate_overlap_cells": 78,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:80",
+        "candidate_overlap_cells": 109,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:89",
+        "candidate_overlap_cells": 139,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:90",
+        "candidate_overlap_cells": 277,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:99",
+        "candidate_overlap_cells": 149,
+        "candidate_recovers": true,
+        "failure_reasons": []
+      },
+      {
+        "layout_id": 3,
+        "density": "full",
+        "polygon_id": "3:100",
+        "candidate_overlap_cells": 0,
+        "candidate_recovers": false,
+        "failure_reasons": [
+          "too_short",
+          "fragmented_or_insufficient_overlap"
+        ]
+      }
+    ]
+  },
+  "real_tiles": {
+    "veluwe-1m": {
+      "candidate_count": 47,
+      "total_length_m": 1528.8950377577596,
+      "candidates_per_km2": 47.0,
+      "total_length_m_per_km2": 1528.8950377577596,
+      "valid_area_km2": 1.0,
+      "crs": "EPSG:28992"
+    },
+    "veluwe2-1m": {
+      "candidate_count": 62,
+      "total_length_m": 2106.1964562152307,
+      "candidates_per_km2": 62.0,
+      "total_length_m_per_km2": 2106.1964562152307,
+      "valid_area_km2": 1.0,
+      "crs": "EPSG:28992"
+    },
+    "janowskie-2m": {
+      "candidate_count": 16,
+      "total_length_m": 438.8294176770591,
+      "candidates_per_km2": 11.418946887623289,
+      "total_length_m_per_km2": 313.1856133238121,
+      "valid_area_km2": 1.40118,
+      "crs": "EPSG:2180"
+    },
+    "janowskie2-2m": {
+      "candidate_count": 28,
+      "total_length_m": 899.1563811638648,
+      "candidates_per_km2": 19.915784681916467,
+      "total_length_m_per_km2": 639.5501743796693,
+      "valid_area_km2": 1.40592,
+      "crs": "EPSG:2180"
+    }
+  }
+}
