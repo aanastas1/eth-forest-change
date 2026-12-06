@@ -1,0 +1,16 @@
+{
+  "canopy_class": {
+    "closed": 241,
+    "unknown": 4,
+    "open": 1
+  },
+  "highway": {
+    "path": 238,
+    "service": 6,
+    "footway": 2
+  },
+  "pieces_not_ok_by_reason": {
+    "too_few_points": 15,
+    "no_shoulder": 2
+  }
+}

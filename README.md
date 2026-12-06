@@ -45,6 +45,7 @@ Two airborne LiDAR surveys of the same forest never agree exactly. This project 
 | `scripts/eth_bias_janowskie.py` | the offset left after the datum correction, and its link to vegetation |
 | `scripts/eth_m3c2.py` | point-based M3C2 compared with the raster DoD |
 | `scripts/eth_new_roads.py` | candidate new roads from elongated lowering patches |
+| `scripts/eth_field_segments.py` | lidar profiles of path segments for the Las Kabacki field check |
 | `scripts/eth_figures.py` | summary figure and number-to-source table |
 | `scripts/mutation_check.py` | checks that the tests catch deliberate bugs |
 | `data/results/` | outputs: JSON, PNG, and per-step notes (in Polish) |
@@ -87,3 +88,4 @@ The code and results in this repository are released under the MIT License (`LIC
 
 - AHN (Netherlands): CC0 / CC BY 4.0, from basisdata.nl.
 - Polish ALS: open data from GUGiK (geoportal.gov.pl).
+- OpenStreetMap data in `data/results/kabacki/osm_input.json`: © OpenStreetMap contributors, ODbL.

@@ -1,0 +1,27 @@
+{
+  "site": "kabacki",
+  "early": "70707_846599_N-34-139-C-a-1-4-3-4.laz",
+  "late": "83230_1743722_N-34-139-C-a-1-4-3-4.laz",
+  "cell_m": 1.0,
+  "grid": {
+    "x0": 639527.0,
+    "y1": 475763.0,
+    "cols": 551,
+    "rows": 595
+  },
+  "cells_with_ground_early_pct": 93.7,
+  "cells_with_ground_late_pct": 77.0,
+  "cells_with_ground_both_pct": 76.3,
+  "stable_rule": "slope<5.0 deg on late DTM and >= 2 ground points per cell in both",
+  "stable_cells": 152316,
+  "stable_median_diff_m": 0.24699999999998568,
+  "stable_nmad_m": 0.047866800000008834,
+  "stable_p05_m": 0.1812500000000199,
+  "stable_p95_m": 0.3441666666666663,
+  "plane": {
+    "offset_m": 0.25131839820930135,
+    "tilt_x_mm_per_km": 145.0852630663445,
+    "tilt_y_mm_per_km": 31.13522291589359,
+    "inliers": 149802
+  }
+}
