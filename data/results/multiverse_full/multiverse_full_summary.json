@@ -1,0 +1,150 @@
+{
+  "veluwe": {
+    "runs": 162,
+    "outcome": {
+      "min": 0.9205022015137205,
+      "p05": 1.535062016497618,
+      "median": 11.01417445197613,
+      "p95": 29.74285426731079,
+      "max": 32.905501037314544
+    },
+    "baseline_outcome": 2.220742628264663,
+    "baseline_rank": 17,
+    "main_effects": {
+      "cell_m": {
+        "1": 12.388450291505201,
+        "2": 13.795504878446295,
+        "5": 16.72234709548518
+      },
+      "max_slope_deg": {
+        "3": 14.901364141560716,
+        "5": 14.151542432999513,
+        "10": 13.853395690876445
+      },
+      "min_ground_points": {
+        "1": 14.148941761249604,
+        "2": 14.381733259099027,
+        "4": 14.37562724508805
+      },
+      "lod_confidence_pct": {
+        "68": 24.003838494205596,
+        "95": 4.600363016085518
+      },
+      "patch_area_m2": {
+        "0": 18.36759393483412,
+        "20": 13.477798134813915,
+        "50": 11.060910195788649
+      }
+    },
+    "strongest_main_effect": "lod_confidence_pct",
+    "interactions": {
+      "cell_m × max_slope_deg": {
+        "difference_of_differences_range": 0.8923477891236384
+      },
+      "cell_m × min_ground_points": {
+        "difference_of_differences_range": 0.47115957186398916
+      },
+      "cell_m × lod_confidence_pct": {
+        "difference_of_differences_range": 5.41996549005626
+      },
+      "cell_m × patch_area_m2": {
+        "difference_of_differences_range": 9.773110516366664
+      },
+      "max_slope_deg × min_ground_points": {
+        "difference_of_differences_range": 0.11549667975021372
+      },
+      "max_slope_deg × lod_confidence_pct": {
+        "difference_of_differences_range": 0.8546987169937701
+      },
+      "max_slope_deg × patch_area_m2": {
+        "difference_of_differences_range": 0.38098862253627885
+      },
+      "min_ground_points × lod_confidence_pct": {
+        "difference_of_differences_range": 0.20287658194225955
+      },
+      "min_ground_points × patch_area_m2": {
+        "difference_of_differences_range": 0.12122189776241754
+      },
+      "lod_confidence_pct × patch_area_m2": {
+        "difference_of_differences_range": 5.860024950918696
+      }
+    },
+    "strongest_interaction": "cell_m × patch_area_m2",
+    "r_squared_main": 0.9389139002965723,
+    "r_squared_pairwise": 0.9945684079627201
+  },
+  "janowskie": {
+    "runs": 162,
+    "outcome": {
+      "min": 2.0140596348410855,
+      "p05": 2.182067376300441,
+      "median": 7.302960038436632,
+      "p95": 27.841761273742026,
+      "max": 28.241641972566015
+    },
+    "baseline_outcome": 3.9707916786301585,
+    "baseline_rank": 35,
+    "main_effects": {
+      "cell_m": {
+        "1": 9.240369998023914,
+        "2": 11.877499644720546,
+        "5": 16.614094824284706
+      },
+      "max_slope_deg": {
+        "3": 12.762335001365212,
+        "5": 12.581744763533502,
+        "10": 12.387884702130453
+      },
+      "min_ground_points": {
+        "1": 12.534183774952963,
+        "2": 12.766714771880128,
+        "4": 12.431065920196081
+      },
+      "lod_confidence_pct": {
+        "68": 20.154699194389202,
+        "95": 4.999943783630247
+      },
+      "patch_area_m2": {
+        "0": 17.00452233394811,
+        "20": 11.460972625923759,
+        "50": 9.2664695071573
+      }
+    },
+    "strongest_main_effect": "lod_confidence_pct",
+    "interactions": {
+      "cell_m × max_slope_deg": {
+        "difference_of_differences_range": 0.31250020674476886
+      },
+      "cell_m × min_ground_points": {
+        "difference_of_differences_range": 0.7996492964519426
+      },
+      "cell_m × lod_confidence_pct": {
+        "difference_of_differences_range": 8.564449259033742
+      },
+      "cell_m × patch_area_m2": {
+        "difference_of_differences_range": 10.785287043556586
+      },
+      "max_slope_deg × min_ground_points": {
+        "difference_of_differences_range": 0.12277087147942112
+      },
+      "max_slope_deg × lod_confidence_pct": {
+        "difference_of_differences_range": 0.41610789640210655
+      },
+      "max_slope_deg × patch_area_m2": {
+        "difference_of_differences_range": 0.2347186458630084
+      },
+      "min_ground_points × lod_confidence_pct": {
+        "difference_of_differences_range": 0.3009708296934086
+      },
+      "min_ground_points × patch_area_m2": {
+        "difference_of_differences_range": 0.23488086867369873
+      },
+      "lod_confidence_pct × patch_area_m2": {
+        "difference_of_differences_range": 9.2906901917282
+      }
+    },
+    "strongest_interaction": "cell_m × patch_area_m2",
+    "r_squared_main": 0.8571386032065332,
+    "r_squared_pairwise": 0.9791067520791455
+  }
+}

@@ -15,6 +15,9 @@ from scripts.eth_multiverse import (
     Run,
     Spec,
     evaluate,
+    design_matrix,
+    full_grid,
+    full_summary,
     influences,
     load_ground,
     one_at_a_time,
@@ -48,6 +51,34 @@ class OneAtATimeTests(unittest.TestCase):
     def test_baseline_cell_is_not_repeated(self) -> None:
         cells = [spec.cell_m for varied, spec in one_at_a_time(replace(BASELINE, cell_m=2.0)) if varied == "cell_m"]
         self.assertEqual(cells, [1.0, 5.0])
+
+
+class FullGridTests(unittest.TestCase):
+    def test_grid_has_162_unique_specifications(self) -> None:
+        specs = full_grid()
+        self.assertEqual(len(specs), 162)
+        self.assertEqual(len(set(specs)), 162)
+
+    def test_main_effect_means_follow_additive_structure(self) -> None:
+        specs = full_grid()
+        runs = [
+            Run("s", "full", spec, outcome(spec.cell_m + 2.0 * spec.max_slope_deg))
+            for spec in specs
+        ]
+        summary = full_summary(runs, BASELINE)
+        self.assertEqual(summary.main_effects["cell_m"], {"1": 13.0, "2": 14.0, "5": 17.0})
+        self.assertEqual(summary.main_effects["max_slope_deg"], {"3": 8.666666666666666, "5": 12.666666666666666, "10": 22.666666666666668})
+
+    def test_pairwise_model_fits_pure_pairwise_interaction(self) -> None:
+        specs = full_grid()
+        runs = [
+            Run("s", "full", spec, outcome(spec.cell_m * spec.max_slope_deg))
+            for spec in specs
+        ]
+        outcomes = np.array([run.outcome.flagged_pct for run in runs])
+        self.assertLess(design_matrix(runs, False).shape[1], design_matrix(runs, True).shape[1])
+        self.assertLess(full_summary(runs, BASELINE).r_squared_main, 1.0)
+        self.assertAlmostEqual(full_summary(runs, BASELINE).r_squared_pairwise, 1.0)
 
 
 class StableMaskTests(unittest.TestCase):

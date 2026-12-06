@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import itertools
 import json
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
@@ -107,6 +108,20 @@ class GroundPair:
     late: GroundRaster
 
 
+@dataclass(frozen=True)
+class FullSummary:
+    runs: int
+    outcome: dict[str, float]
+    baseline_outcome: float
+    baseline_rank: int
+    main_effects: dict[str, dict[str, float]]
+    strongest_main_effect: str
+    interactions: dict[str, dict[str, float]]
+    strongest_interaction: str
+    r_squared_main: float
+    r_squared_pairwise: float
+
+
 def sites(raw_dir: Path) -> list[Site]:
     baseline = Spec(1.0, 5.0, 2, 95, 20.0)
     return [
@@ -134,6 +149,27 @@ def one_at_a_time(baseline: Spec) -> list[tuple[str, Spec]]:
         *(("lod_confidence_pct", replace(baseline, lod_confidence_pct=v)) for v in LOD_MULTIPLIERS if v != baseline.lod_confidence_pct),
         *(("patch_area_m2", replace(baseline, patch_area_m2=v)) for v in PATCH_AREAS_M2 if v != baseline.patch_area_m2),
     ]
+
+
+def full_grid() -> list[Spec]:
+    specs = [
+        Spec(cell, slope, points, lod, patch)
+        for cell, slope, points, lod, patch in itertools.product(
+            CELL_SIZES_M, STABLE_SLOPES_DEG, MIN_GROUND_POINTS, LOD_MULTIPLIERS, PATCH_AREAS_M2
+        )
+    ]
+    if len(specs) != 162 or len(set(specs)) != 162:
+        raise ValueError("Full specification grid must contain 162 unique specifications")
+    return specs
+
+
+def full_site(site: Site, cache_dir: Path) -> list[Run]:
+    specs = full_grid()
+    grounds = {
+        cell: load_ground(site.early, site.late, cell, cache_dir / f"{site.name}_{cell:g}m.npz")
+        for cell in CELL_SIZES_M
+    }
+    return [Run(site.name, "full", spec, evaluate(grounds[spec.cell_m], spec)) for spec in specs]
 
 
 def load_ground(early: Path, late: Path, cell_m: float, cache: Path) -> GroundPair:
@@ -263,6 +299,129 @@ def write_csv(path: Path, runs: list[Run]) -> None:
         writer.writerows(rows)
 
 
+def design_matrix(runs: list[Run], pairwise: bool) -> np.ndarray:
+    columns = [np.ones(len(runs))]
+    encoded: dict[str, list[np.ndarray]] = {}
+    for decision in DECISIONS:
+        values = sorted({run.spec.value(decision) for run in runs})
+        encoded[decision] = [
+            np.array([float(run.spec.value(decision) == value) for run in runs]) for value in values[1:]
+        ]
+        columns.extend(encoded[decision])
+    if pairwise:
+        columns.extend(
+            left * right
+            for first, second in itertools.combinations(DECISIONS, 2)
+            for left in encoded[first]
+            for right in encoded[second]
+        )
+    return np.column_stack(columns)
+
+
+def r_squared(matrix: np.ndarray, outcomes: np.ndarray) -> float:
+    fitted = matrix @ np.linalg.lstsq(matrix, outcomes, rcond=None)[0]
+    total = float(np.sum((outcomes - outcomes.mean()) ** 2))
+    residual = float(np.sum((outcomes - fitted) ** 2))
+    return 1.0 if np.isclose(total, 0.0) and np.isclose(residual, 0.0) else 1.0 - residual / total
+
+
+def full_summary(runs: list[Run], baseline: Spec) -> FullSummary:
+    ordered = sorted(runs, key=lambda run: run.outcome.flagged_pct)
+    outcomes = np.array([run.outcome.flagged_pct for run in runs])
+    main_effects: dict[str, dict[str, float]] = {}
+    main_ranges: dict[str, float] = {}
+    for decision in DECISIONS:
+        means = {
+            f"{value:g}": float(np.mean([run.outcome.flagged_pct for run in runs if run.spec.value(decision) == value]))
+            for value in sorted({run.spec.value(decision) for run in runs})
+        }
+        main_effects[decision] = means
+        main_ranges[decision] = max(means.values()) - min(means.values())
+    interactions: dict[str, dict[str, float]] = {}
+    for first, second in itertools.combinations(DECISIONS, 2):
+        differences = []
+        first_values = sorted({run.spec.value(first) for run in runs})
+        second_values = sorted({run.spec.value(second) for run in runs})
+        for a1, a2 in itertools.combinations(first_values, 2):
+            for b1, b2 in itertools.combinations(second_values, 2):
+                cell_means = {
+                    (a, b): float(np.mean([
+                        run.outcome.flagged_pct for run in runs
+                        if run.spec.value(first) == a and run.spec.value(second) == b
+                    ]))
+                    for a, b in itertools.product((a1, a2), (b1, b2))
+                }
+                differences.append(abs(cell_means[(a2, b2)] - cell_means[(a2, b1)] - cell_means[(a1, b2)] + cell_means[(a1, b1)]))
+        interactions[f"{first} × {second}"] = {"difference_of_differences_range": max(differences)}
+    strongest_main = max(main_ranges, key=main_ranges.get)
+    strongest_interaction = max(interactions, key=lambda pair: interactions[pair]["difference_of_differences_range"])
+    baseline_values = asdict(baseline)
+    baseline_rows = [run for run in runs if asdict(run.spec) == baseline_values]
+    if len(baseline_rows) != 1:
+        raise ValueError("Full grid must contain exactly one baseline specification")
+    baseline_run_item = baseline_rows[0]
+    baseline_rank = next(index for index, run in enumerate(ordered, start=1) if run is baseline_run_item)
+    return FullSummary(
+        len(runs),
+        {
+            "min": float(outcomes.min()), "p05": float(np.percentile(outcomes, 5)),
+            "median": float(np.median(outcomes)), "p95": float(np.percentile(outcomes, 95)),
+            "max": float(outcomes.max()),
+        },
+        baseline_run_item.outcome.flagged_pct,
+        baseline_rank,
+        main_effects,
+        strongest_main,
+        interactions,
+        strongest_interaction,
+        r_squared(design_matrix(runs, False), outcomes),
+        r_squared(design_matrix(runs, True), outcomes),
+    )
+
+
+def write_full_plot(path: Path, runs_by_site: dict[str, list[Run]], baselines: dict[str, Spec]) -> None:
+    figure, axes = plt.subplots(2, len(runs_by_site), figsize=(8 * len(runs_by_site), 10), squeeze=False,
+                                gridspec_kw={"height_ratios": [1, 1.4]})
+    for column, (site, runs) in enumerate(runs_by_site.items()):
+        ordered = sorted(runs, key=lambda run: run.outcome.flagged_pct)
+        positions = np.arange(len(ordered))
+        baseline_values = asdict(baselines[site])
+        baseline_positions = [i for i, run in enumerate(ordered) if asdict(run.spec) == baseline_values]
+        top, bottom = axes[0, column], axes[1, column]
+        top.scatter(positions, [run.outcome.flagged_pct for run in ordered], color="#264653", s=14)
+        top.scatter(baseline_positions, [ordered[i].outcome.flagged_pct for i in baseline_positions], color="#d62828", s=42, zorder=3)
+        top.set_title(f"{site}: 162 specifications; baseline in red")
+        top.set_ylabel("Flagged change, % of valid area")
+        top.grid(axis="y", color="#dddddd")
+        labels = indicator_labels(ordered)
+        for row, (decision, value) in enumerate(labels):
+            used = [i for i, run in enumerate(ordered) if run.spec.value(decision) == value]
+            bottom.scatter(used, [row] * len(used), marker="s", s=5, color="#264653")
+        bottom.set_yticks(range(len(labels)))
+        bottom.set_yticklabels([DECISION_LABELS[decision].format(f"{value:g}") for decision, value in labels])
+        bottom.set_ylim(len(labels) - 0.5, -0.5)
+        bottom.set_xlabel("Specifications sorted by flagged area")
+        bottom.grid(axis="y", color="#eeeeee")
+    figure.tight_layout()
+    figure.savefig(path, dpi=150)
+    plt.close(figure)
+
+
+def full_results_markdown(summary: dict[str, FullSummary]) -> str:
+    lines = ["# Full multiverse results", "", "Values are read from `multiverse_full_summary.json`.", ""]
+    for site, data in summary.items():
+        effect = data.main_effects[data.strongest_main_effect]
+        lines.extend([
+            f"## {site}", "",
+            f"- Outcome range: {data.outcome['min']:.4f}% to {data.outcome['max']:.4f}%.",
+            f"- Baseline outcome: {data.baseline_outcome:.4f}%; rank {data.baseline_rank} of {data.runs}.",
+            f"- Largest main effect: {data.strongest_main_effect} (value means: {effect}).",
+            f"- Strongest interaction: {data.strongest_interaction} (difference-of-differences range {data.interactions[data.strongest_interaction]['difference_of_differences_range']:.4f}).",
+            f"- OLS R²: main effects {data.r_squared_main:.6f}; main plus pairwise interactions {data.r_squared_pairwise:.6f}.", "",
+        ])
+    return "\n".join(lines)
+
+
 def indicator_labels(runs: list[Run]) -> list[tuple[str, float]]:
     return [(decision, value) for decision in DECISIONS for value in sorted({run.spec.value(decision) for run in runs})]
 
@@ -331,9 +490,24 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
     parser.add_argument("--out", type=Path, default=Path("data/results/multiverse"))
+    parser.add_argument("--full", action="store_true")
     arguments = parser.parse_args()
 
     arguments.out.mkdir(parents=True, exist_ok=True)
+    if arguments.full:
+        full_runs_by_site = {site.name: full_site(site, arguments.out / "cache") for site in sites(arguments.raw_dir)}
+        full_runs = [run for runs in full_runs_by_site.values() for run in runs]
+        baseline_by_site = {site.name: site.baseline for site in sites(arguments.raw_dir)}
+        full_summaries = {
+            site: full_summary(runs, baseline_by_site[site]) for site, runs in full_runs_by_site.items()
+        }
+        write_csv(arguments.out / "multiverse_full.csv", full_runs)
+        summary_json = json.dumps({site: asdict(data) for site, data in full_summaries.items()}, indent=2, ensure_ascii=False)
+        (arguments.out / "multiverse_full_summary.json").write_text(summary_json)
+        write_full_plot(arguments.out / "specification_curve.png", full_runs_by_site, baseline_by_site)
+        (arguments.out / "RESULTS.md").write_text(full_results_markdown(full_summaries))
+        print(summary_json)
+        return
     runs_by_site = {site.name: run_site(site, arguments.out / "cache") for site in sites(arguments.raw_dir)}
     all_runs = [run for runs in runs_by_site.values() for run in runs]
     summary = {site: site_summary(runs) for site, runs in runs_by_site.items()}
