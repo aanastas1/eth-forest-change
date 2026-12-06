@@ -1,0 +1,76 @@
+{
+  "veluwe3": {
+    "runs": 162,
+    "outcome": {
+      "min": 5.93161898829915,
+      "p05": 7.157184288383681,
+      "median": 15.890549228099836,
+      "p95": 31.30394013416974,
+      "max": 35.3433509810028
+    },
+    "baseline_outcome": 7.798388352538151,
+    "baseline_rank": 23,
+    "main_effects": {
+      "cell_m": {
+        "1": 16.87765909678865,
+        "2": 17.366057675252293,
+        "5": 19.710142043381556
+      },
+      "max_slope_deg": {
+        "3": 18.5348899516447,
+        "5": 17.949832190523757,
+        "10": 17.469136673254045
+      },
+      "min_ground_points": {
+        "1": 17.795379998814912,
+        "2": 18.000097600533408,
+        "4": 18.15838121607419
+      },
+      "lod_confidence_pct": {
+        "68": 26.293034806014813,
+        "95": 9.676204404266858
+      },
+      "patch_area_m2": {
+        "0": 21.489596295391145,
+        "20": 17.40422976823609,
+        "50": 15.060032751795271
+      }
+    },
+    "strongest_main_effect": "lod_confidence_pct",
+    "interactions": {
+      "cell_m × max_slope_deg": {
+        "difference_of_differences_range": 0.8868292984554778
+      },
+      "cell_m × min_ground_points": {
+        "difference_of_differences_range": 0.6739085662774222
+      },
+      "cell_m × lod_confidence_pct": {
+        "difference_of_differences_range": 2.3468282949707024
+      },
+      "cell_m × patch_area_m2": {
+        "difference_of_differences_range": 8.146384906814884
+      },
+      "max_slope_deg × min_ground_points": {
+        "difference_of_differences_range": 0.19318381480738367
+      },
+      "max_slope_deg × lod_confidence_pct": {
+        "difference_of_differences_range": 0.6503318131391431
+      },
+      "max_slope_deg × patch_area_m2": {
+        "difference_of_differences_range": 0.32277322299331956
+      },
+      "min_ground_points × lod_confidence_pct": {
+        "difference_of_differences_range": 0.22543145798516662
+      },
+      "min_ground_points × patch_area_m2": {
+        "difference_of_differences_range": 0.1588558273361791
+      },
+      "lod_confidence_pct × patch_area_m2": {
+        "difference_of_differences_range": 4.907011252835499
+      }
+    },
+    "strongest_interaction": "cell_m × patch_area_m2",
+    "r_squared_main": 0.9493533771823726,
+    "r_squared_pairwise": 0.9953002702884592
+  }
+}

@@ -140,6 +140,10 @@ def sites(raw_dir: Path) -> list[Site]:
     ]
 
 
+def custom_sites(definitions: list[list[str]]) -> list[Site]:
+    return [Site(name, Path(early), Path(late), Spec(float(cell), 5.0, 2, 95, 20.0)) for name, early, late, cell in definitions]
+
+
 def one_at_a_time(baseline: Spec) -> list[tuple[str, Spec]]:
     return [
         ("baseline", baseline),
@@ -491,13 +495,15 @@ def main() -> None:
     parser.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
     parser.add_argument("--out", type=Path, default=Path("data/results/multiverse"))
     parser.add_argument("--full", action="store_true")
+    parser.add_argument("--site", nargs=4, action="append", metavar=("NAME", "EARLY", "LATE", "CELL_M"))
     arguments = parser.parse_args()
+    chosen = custom_sites(arguments.site) if arguments.site else sites(arguments.raw_dir)
 
     arguments.out.mkdir(parents=True, exist_ok=True)
     if arguments.full:
-        full_runs_by_site = {site.name: full_site(site, arguments.out / "cache") for site in sites(arguments.raw_dir)}
+        full_runs_by_site = {site.name: full_site(site, arguments.out / "cache") for site in chosen}
         full_runs = [run for runs in full_runs_by_site.values() for run in runs]
-        baseline_by_site = {site.name: site.baseline for site in sites(arguments.raw_dir)}
+        baseline_by_site = {site.name: site.baseline for site in chosen}
         full_summaries = {
             site: full_summary(runs, baseline_by_site[site]) for site, runs in full_runs_by_site.items()
         }
@@ -508,7 +514,7 @@ def main() -> None:
         (arguments.out / "RESULTS.md").write_text(full_results_markdown(full_summaries))
         print(summary_json)
         return
-    runs_by_site = {site.name: run_site(site, arguments.out / "cache") for site in sites(arguments.raw_dir)}
+    runs_by_site = {site.name: run_site(site, arguments.out / "cache") for site in chosen}
     all_runs = [run for runs in runs_by_site.values() for run in runs]
     summary = {site: site_summary(runs) for site, runs in runs_by_site.items()}
     write_csv(arguments.out / "multiverse.csv", all_runs)

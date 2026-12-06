@@ -17,10 +17,12 @@ from scripts.eth_multiverse import (
     evaluate,
     design_matrix,
     full_grid,
+    custom_sites,
     full_summary,
     influences,
     load_ground,
     one_at_a_time,
+    sites,
 )
 
 BASELINE = Spec(1.0, 5.0, 2, 95, 20.0)
@@ -39,6 +41,12 @@ def outcome(flagged_pct: float) -> Outcome:
 
 
 class OneAtATimeTests(unittest.TestCase):
+    def test_custom_site_uses_the_default_baseline_with_its_cell(self) -> None:
+        (custom,) = custom_sites([["tile3", "a.laz", "b.laz", "1"]])
+        defaults = {site.name: site for site in sites(Path("raw"))}
+        self.assertEqual(custom.baseline, defaults["veluwe"].baseline)
+        self.assertEqual((custom.name, custom.early, custom.late), ("tile3", Path("a.laz"), Path("b.laz")))
+
     def test_baseline_once_and_each_variant_changes_one_decision(self) -> None:
         runs = one_at_a_time(BASELINE)
         self.assertEqual(len(runs), 10)
