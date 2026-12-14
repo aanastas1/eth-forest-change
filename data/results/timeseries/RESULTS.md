@@ -39,5 +39,5 @@ AHN2 and AHN4 were downloaded on 6.12.2026 from https://basisdata.nl/hwh-ahn/.
 - **Survey precision improves across generations.** NMAD on stable ground falls from 6.2 cm (pairs with AHN2) to 2.2 cm (AHN4 → AHN6), and the median LoD95 from 12.8 to 4.6 cm. The minimum depth that LoD95 can separate from noise therefore falls about threefold. The median LoD95 is used as a proxy here; injection was run only for AHN3 → AHN6.
 - **Area flagged after the LoD95 + patch filter is stable.** It is 2.0–3.1% for every pair, while the naive area ranges from 1.9% to 15.4%.
 - **Inflation follows LoD95.** Across all 9 pairs in the project (these 4, tiles 1–3 and both Janowskie sheets), Spearman ρ between median LoD95 and inflation is 0.85 (p = 0.004).
-  - When LoD95 is below the fixed 10 cm threshold, the naive threshold is the stricter rule and inflation disappears (×0.96 here, ×1.0 on tile 3).
+  - Inflation was absent only in the two pairs with the lowest median LoD95 (×0.96 at 4.6 cm here, ×1.0 at 6.5 cm on tile 3). A median below 10 cm is not enough on its own: three pairs at 7.6–8.5 cm still show ×1.7–3.0. An earlier version said inflation disappears below 10 cm; that was wrong.
   - This relationship was found after the tile 3 prediction failed. It is post hoc, not pre-registered, and the 9 pairs are not independent: they share epochs and tiles.

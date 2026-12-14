@@ -2,14 +2,14 @@
 
 Two airborne LiDAR surveys of the same forest never agree exactly. This project measures how much of that disagreement is real terrain change, and how much comes from season, vertical datum, point density and the analyst's own choices.
 
-**Sites.** Two sites, two neighbouring tiles of about 1 km² each per site, all open government data:
+**Sites.** Two main sites with five tiles of about 1 km² in total, all open government data:
 
-- **Veluwe, NL:** AHN3 2018 → AHN6 2025. Both surveys were flown in winter in the same vertical datum, so this site is the control.
-- **Lasy Janowskie, PL:** 2013 leaf-off → 2025 leaf-on, in two different vertical datums.
+- **Veluwe, NL (three tiles):** AHN3 2018 → AHN6 2025. Both surveys were flown in winter in the same vertical datum, so this site is the control.
+- **Lasy Janowskie, PL (two tiles):** 2013 leaf-off → 2025 leaf-on, in two different vertical datums.
 
 **Main results.** One page with the figure: **[FINDINGS.md](FINDINGS.md)**.
 
-- **Inflated change, with a condition.** A naive 10 cm threshold flags 1.7–4.8× more change than a per-cell level of detection supports on the first 4 tiles. A pre-registered prediction for a 5th tile failed (×1.0). An AHN2–AHN6 time series shows why: inflation follows survey noise and disappears once the level of detection drops below 10 cm.
+- **Inflated change, with a condition.** A naive 10 cm threshold flags 1.7–4.8× more change than a per-cell level of detection supports on the first 4 tiles. A pre-registered prediction for a 5th tile failed (×1.0). An AHN2–AHN6 time series suggests why: inflation grows with survey noise (Spearman ρ = 0.85 over 9 pairs, found post hoc). It was absent only in the two pairs with the lowest median level of detection (4.6 and 6.5 cm).
 - **Roads under canopy.** A synthetic road 3 m wide and 10 cm deep is found 40% of the time; at 20 cm deep, 82.5%. Thinning the cloud to 4 ground points/m² lowers this to 27.5% and 60%.
 - **The analyst's choices.** Across 162 defensible analyses per site, the middle 90% of results spans 1.5–30% (Veluwe) and 2.2–28% (Janowskie) of the area flagged as change. The LoD confidence level is the dominant choice.
 - **Unexplained offset.** At Janowskie, 6–10 cm of offset remains after the official datum correction. Its cause is open, and low vegetation does not explain it.
@@ -78,7 +78,7 @@ Results went through several checks before entering FINDINGS:
 - a mutation check that the tests catch deliberate bugs;
 - regression checks against earlier outputs.
 
-Several errors were found and fixed this way, for example a road-width mismatch in the first injection run and a refactor that silently changed the coverage model. The planning notes in `docs/` and the pre-registration files keep their original wording, including mentions of the assistants. The pre-registrations cannot be edited, because their SHA-256 hashes prove they were written before the tests.
+Several errors were found and fixed this way, for example a road-width mismatch in the first injection run and a refactor that silently changed the coverage model. The planning notes in `docs/` and the pre-registration files keep their original wording, including mentions of the assistants. The SHA-256 hashes show that the pre-registration files have not changed since they were committed. They do not prove when the files were written: the order of prediction and test rests on local commit dates, with no independent timestamp.
 
 ## Licence
 

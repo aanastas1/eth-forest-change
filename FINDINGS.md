@@ -2,11 +2,11 @@
 
 **Question.** When two airborne LiDAR surveys of a forest disagree about the ground, how much of the disagreement is real terrain change, and how much comes from the surveys themselves (season, vertical datum, point density) and from the analyst's choices?
 
-**Data.** Four tiles of open government data, each about 1 km²:
+**Data.** Five tiles of open government data, each about 1 km². Sections 1 to 5 use the first four unless stated otherwise; the third Veluwe tile tests a prediction in section 1:
 
 | Site | Tiles | Surveys | Datum | Grid |
 |---|---|---|---|---|
-| Veluwe, NL | 177000_454000 and the neighbour 178000_454000 | AHN3 (Jan 2018) → AHN6 (Feb 2025), both winter | same | 1 m |
+| Veluwe, NL | 177000_454000 and the neighbour 178000_454000; later 176000_454000 | AHN3 (Jan 2018) → AHN6 (Feb 2025), both winter | same | 1 m |
 | Lasy Janowskie, PL | sheet M-34-57-B-b-1-4-2 and the neighbour 1-4-4 | Nov 2013, leaf-off → Jun 2025, leaf-on | KRON86 → EVRF2007 | 2 m |
 
 Every number below points to the file it comes from. `data/results/synthesis/FINDINGS_numbers.json` lists the value, source file and JSON key for every number in the figure.
@@ -25,7 +25,7 @@ The method subtracts the stable-ground offset first. A cell counts as changed on
 | LoD95 + patch filter | 2.22% | 4.15% | 3.97% | 3.16% |
 | **Inflation** | **×2.98** | **×1.68** | **×4.09** | **×4.78** |
 
-**Replication.** The direction holds on all four tiles. The size depends on the tile, so it is a range, not a constant. Without the datum correction, the naive threshold flags 96.6% of Janowskie 1 as changed.
+**Replication.** The direction holds on these four tiles. The size depends on the tile, so it is a range, not a constant. Without the datum correction, the naive threshold flags 96.6% of Janowskie 1 as changed.
 
 Sources: `data/results/{veluwe-1m,veluwe2-1m,janowskie-2m,janowskie2-2m}/dod_summary.json` and `data/results/replication/RESULTS.md`.
 
@@ -39,7 +39,7 @@ Sources: `data/results/{veluwe-1m,veluwe2-1m,janowskie-2m,janowskie2-2m}/dod_sum
 | AHN3 → AHN4 | 3.9 cm | 8.0 cm | 6.58% | 3.10% | ×2.13 |
 | AHN4 → AHN6 | 2.2 cm | 4.6 cm | 1.94% | 2.01% | ×0.96 |
 
-The area flagged after the LoD95 + patch filter stays at 2–3% for every pair, while the naive area moves with survey noise. Across all 9 pairs in the project, the median LoD95 and the inflation are rank-correlated (Spearman ρ = 0.85, p = 0.004). Once LoD95 falls below the fixed 10 cm threshold, the naive rule becomes the stricter one and inflation disappears. This explanation came after the failed prediction, so it is post hoc. The 9 pairs share epochs and tiles, so they are not independent (`data/results/timeseries/RESULTS.md`).
+The area flagged after the LoD95 + patch filter stays at 2–3% for every pair, while the naive area moves with survey noise. Across all 9 pairs in the project, the median LoD95 and the inflation are rank-correlated (Spearman ρ = 0.85, p = 0.004). Inflation was absent only in the two pairs with the lowest median LoD95 (4.6 and 6.5 cm). A median below 10 cm is not enough on its own: three pairs at 7.6–8.5 cm still show ×1.7–3.0. The naive rule also has no patch filter, which can add to its area. This explanation came after the failed prediction, so it is post hoc. The 9 pairs share epochs and tiles, so they are not independent (`data/results/timeseries/RESULTS.md`).
 
 ## 2. Below 10 cm, roads under canopy are mostly invisible (figure B)
 
