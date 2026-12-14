@@ -23,6 +23,7 @@ from scripts.eth_coverage_model import (
     g_variability,
     paired_bootstrap,
     predicted_coverage,
+    ratio,
     read_epoch,
 )
 
@@ -43,6 +44,10 @@ class AggregationTests(unittest.TestCase):
         summed = aggregate(values, 2)
         np.testing.assert_array_equal(summed, [[10, 18], [42, 50]])
         np.testing.assert_array_equal(expand(summed, 2)[:2, :2], np.full((2, 2), 10))
+
+    def test_ratio_is_undefined_for_zero_denominators(self) -> None:
+        result = ratio(np.array([0, 3, 3]), np.array([0, 0, 2]))
+        np.testing.assert_array_equal(result, [np.nan, np.nan, 1.5])
 
     def test_two_metre_grid_keeps_totals_and_any_ground(self) -> None:
         ground = np.zeros((200, 200), dtype=np.int64)

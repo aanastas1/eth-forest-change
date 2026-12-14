@@ -28,8 +28,7 @@ class MutationResult:
     why: str
     status: str
     returncode: int
-    stdout: str
-    stderr: str
+    failed_tests: list[str]
 
 
 def load_mutants(path: Path) -> list[Mutant]:
@@ -60,6 +59,29 @@ def apply_mutant(checkout: Path, mutant: Mutant) -> None:
     source.write_text(original.replace(mutant.old, mutant.new, 1))
 
 
+def verify_unmutated_tests_pass(source: Path, python: Path, test_args: list[str]) -> None:
+    with tempfile.TemporaryDirectory(prefix="mutation-unmutated-") as temporary:
+        checkout = Path(temporary) / "checkout"
+        copy_checkout(source, checkout)
+        process = run_tests(checkout, python, test_args)
+    if process.returncode:
+        raise RuntimeError(f"Tests fail without any mutation:\n{process.stderr}")
+
+
+def run_tests(checkout: Path, python: Path, test_args: list[str]) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [str(python), *test_args],
+        cwd=checkout,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def failed_tests(stderr: str) -> list[str]:
+    return [line for line in stderr.splitlines() if line.startswith(("FAIL: ", "ERROR: "))]
+
+
 def run_mutant(
     source: Path,
     mutant: Mutant,
@@ -70,21 +92,14 @@ def run_mutant(
         checkout = Path(temporary) / "checkout"
         copy_checkout(source, checkout)
         apply_mutant(checkout, mutant)
-        process = subprocess.run(
-            [str(python), *test_args],
-            cwd=checkout,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        process = run_tests(checkout, python, test_args)
         return MutationResult(
             mutant.id,
             mutant.file,
             mutant.why,
             "killed" if process.returncode else "survived",
             process.returncode,
-            process.stdout,
-            process.stderr,
+            failed_tests(process.stderr),
         )
 
 
@@ -97,8 +112,7 @@ def report_json(results: list[MutationResult]) -> str:
                 "why": result.why,
                 "status": result.status,
                 "returncode": result.returncode,
-                "stdout": result.stdout,
-                "stderr": result.stderr,
+                "failed_tests": result.failed_tests,
             }
             for result in results
         ],
@@ -136,10 +150,10 @@ def main() -> None:
     arguments = parser.parse_args()
     source = Path.cwd().resolve()
     mutants = load_mutants(source / arguments.mutants)
-    results = [
-        run_mutant(source, mutant, arguments.python.resolve(), ["-m", "unittest", "discover", "-s", "tests"])
-        for mutant in mutants
-    ]
+    python = arguments.python.absolute()
+    test_args = ["-m", "unittest", "discover", "-s", "tests"]
+    verify_unmutated_tests_pass(source, python, test_args)
+    results = [run_mutant(source, mutant, python, test_args) for mutant in mutants]
     arguments.out.mkdir(parents=True, exist_ok=True)
     (arguments.out / "mutation_report.json").write_text(report_json(results))
     (arguments.out / "MUTATION.md").write_text(report_markdown(results))

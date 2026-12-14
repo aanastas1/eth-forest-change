@@ -22,6 +22,7 @@ from scripts.eth_multiverse import (
     influences,
     load_ground,
     one_at_a_time,
+    site_summary,
     sites,
 )
 
@@ -152,6 +153,16 @@ class InfluenceTests(unittest.TestCase):
         self.assertEqual(ranked[1].range_pp, 1.0)
         self.assertEqual(ranked[0].flagged_pct_by_value, {"0": 9.0, "20": 2.0, "50": 2.0})
         self.assertEqual([item.rank for item in ranked], [1, 2, 3, 4, 5])
+
+
+    def test_site_summary_reports_the_baseline_run_wherever_it_is_listed(self) -> None:
+        runs = [
+            Run("s", varied, spec, outcome(2.0 if varied == "baseline" else 9.0))
+            for varied, spec in reversed(one_at_a_time(BASELINE))
+        ]
+        summary = site_summary(runs)
+        self.assertEqual(summary.baseline, BASELINE)
+        self.assertEqual(summary.baseline_flagged_pct, 2.0)
 
 
 class LoadGroundTests(unittest.TestCase):

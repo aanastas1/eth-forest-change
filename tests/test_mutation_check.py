@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.mutation_check import Mutant, apply_mutant, copy_checkout, run_mutant
+from scripts.mutation_check import Mutant, apply_mutant, copy_checkout, run_mutant, verify_unmutated_tests_pass
 
 
 class MutationHarnessTests(unittest.TestCase):
@@ -25,6 +25,17 @@ class MutationHarnessTests(unittest.TestCase):
             result = run_mutant(source, mutant, Path(sys.executable), ["-m", "unittest", "discover", "-s", "tests"])
         self.assertEqual(result.status, "killed")
         self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.failed_tests, ["FAIL: test_value (test_value.ValueTest.test_value)"])
+
+    def test_tests_failing_without_a_mutation_stop_the_check(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary)
+            (source / "tests").mkdir()
+            (source / "tests" / "test_value.py").write_text("import missing_dependency\n")
+            with self.assertRaisesRegex(RuntimeError, "missing_dependency"):
+                verify_unmutated_tests_pass(
+                    source, Path(sys.executable), ["-m", "unittest", "discover", "-s", "tests"]
+                )
 
     def test_replacement_requires_one_exact_match(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
