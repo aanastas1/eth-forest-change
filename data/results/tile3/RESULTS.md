@@ -1,6 +1,6 @@
 # Tile 3: scoring the pre-registered predictions
 
-The prediction file `PREREGISTRATION_tile3.md` was committed (25cc20c) before any data of this tile were downloaded. Its SHA-256 is unchanged: dcc59b6721d6b77be857a4029aaf742fd2f61486aee8fa86362aee9940e494e6.
+The prediction file `PREREGISTRATION_tile3.md` was committed (936c18a) before any data of this tile were downloaded. Its SHA-256 is unchanged: dcc59b6721d6b77be857a4029aaf742fd2f61486aee8fa86362aee9940e494e6.
 
 Raw files, downloaded 6.12.2026 from https://basisdata.nl/hwh-ahn/ after the commit:
 
