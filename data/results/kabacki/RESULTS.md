@@ -33,8 +33,10 @@ These use the same code and settings as the main analysis: 1 m grid, stable grou
 ## What this shows
 
 - **The unexplained offset also appears in Warsaw.** After the official datum difference, +6.7 to +9.6 cm remain on all five sheets. This matches Janowskie (+6.6 and +9.5 cm).
-  - Here both surveys are from April, three weeks apart in the season, so a leaf-off versus leaf-on difference cannot explain it.
-  - In both regions the later survey is a 2025 EVRF2007 product compared with an older KRON86 product. That points to the height reference of one of the products, not to vegetation, as the next thing to check. This is a hypothesis, not a result.
+  - Both surveys are from April, but this does not rule out the season. The 2025 survey was flown on 27 April, after leaf-out had progressed, and the 2018 survey on 4 April. Ground coverage fell on every sheet.
+  - Sheets that lost more ground coverage tend to have a larger offset (Spearman ρ = 0.9). With five sheets this is only suggestive (p = 0.08, two-sided exact).
+  - An earlier version of this page said the season cannot explain the offset. That claim is withdrawn.
+  - In both regions the later survey is a 2025 EVRF2007 product compared with an older KRON86 product. The height reference of one of the products is therefore one candidate cause and leaf growth is another. These data do not separate them.
 - **Ground coverage drops in 2025** (64–88% of 1 m cells against 92–94% in 2018). The 27 April survey came later in the leaf-out than the 4 April survey.
 - **Almost no change is flagged** after LoD95 and the patch filter: 0.06–1.4% of the valid area. This fits a protected forest.
 

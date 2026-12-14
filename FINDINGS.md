@@ -96,7 +96,7 @@ My hypothesis was that leaf-on vegetation gets mis-classified as ground. It expl
 
 For comparison, both Veluwe tiles (same datum) show −3.9 and −1.5 cm.
 
-**The same offset appears in Warsaw.** Las Kabacki has five sheets with two GUGiK surveys, both flown in April (4.04.2018 in KRON86 and 27.04.2025 in EVRF2007). After the official difference of 17.73 cm, +6.7 to +9.6 cm remain on every sheet. Because both surveys are from the same season, leaf-on versus leaf-off cannot explain this offset. In both Polish regions the comparison is a 2025 EVRF2007 product against an older KRON86 product. The height reference of one of these products is therefore the next hypothesis to test (`data/results/kabacki/RESULTS.md`).
+**The same offset appears in Warsaw.** Las Kabacki has five sheets with two GUGiK surveys, both flown in April (4.04.2018 in KRON86 and 27.04.2025 in EVRF2007). After the official difference of 17.73 cm, +6.7 to +9.6 cm remain on every sheet. This does not rule out the season: leaf-out had progressed further by 27 April, and ground coverage fell from 92–94% to 64–88% of cells. Sheets that lost more coverage tend to have a larger offset (Spearman ρ = 0.9, but only five sheets, p = 0.08). In both Polish regions the comparison is also a 2025 EVRF2007 product against an older KRON86 product. Height reference and leaf growth both remain open hypotheses, and these data do not separate them (`data/results/kabacki/RESULTS.md`). An earlier version of this page ruled out the season; that claim is withdrawn.
 
 Sources: `data/results/bias/` and `data/results/bias-tile2/`.
 
